@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Phantom Frequencies | Otaku Overload</title>
+<link rel="stylesheet" href="frequencies.css"><script defer src="frequencies.js"></script></head>
+<body><header><a href="./">← Otaku Overload</a><small>Music district &nbsp; / &nbsp; Preview</small></header>
+<main><section class="venue">
+<div class="moon" aria-hidden="true"></div><div class="sky" aria-hidden="true"></div>
+<div class="poster"><small>地下音楽 &nbsp; ✦ &nbsp; Underground radio</small>
+<h1>Phantom<br><em>Frequencies</em></h1>
+<p>Choose a listening room or bring your own records.</p></div></section>
+<nav aria-label="Music district"><a href="#radio">Neko FM</a><a href="#stage">Neon Cat Moon</a><a href="#lounge">Midnight Resonance Lounge</a><a href="#artists">Artist Archives</a><a href="#records">Record Collections</a></nav>
+<section id="radio"><small>01 &nbsp; / &nbsp; Tuner</small><h2>Neko FM</h2>
+<p>Open a station on its own site. Embedded streams are offline in this preview.</p>
+<div class="row"><a class="action" href="https://gensokyoradio.net/" target="_blank" rel="noopener noreferrer">Gensokyo Radio ↗</a><a class="action" href="https://r-a-d.io/" target="_blank" rel="noopener noreferrer">R/a/dio ↗</a></div></section>
+<section id="stage" hidden><small>02 &nbsp; / &nbsp; Venue</small><h2>Neon Cat Moon</h2>
+<p>The stage is between shows. Try the lights with a record from your device. No concert is scheduled in this preview.</p>
+<div class="row"><button id="lights" aria-pressed="false">Stage lighting</button><a href="#records">Choose music →</a></div></section>
+<section id="lounge" hidden><small>03 &nbsp; / &nbsp; Listening room</small><h2>Midnight Resonance Lounge</h2>
+<p>Settle into a quiet chord. These soundscapes play in your browser until you stop them or leave the page.</p>
+<div class="row"><button data-tone="110">Velvet dusk</button><button data-tone="146.83">Violet rain</button><button data-tone="130.81">Moonlit platform</button></div></section>
+<section id="artists" hidden><small>04 &nbsp; / &nbsp; Artist archives</small><h2>Girls of Phantom</h2>
+<p>Meet the four musicians of EchoHeart’s fictional rock band.</p>
+<details><summary>Nekomi</summary>Guitar and vocals</details><details><summary>Sera</summary>Keyboards and keytar</details><details><summary>Akari</summary>Drums</details><details><summary>Aoi</summary>Bass</details></section>
+<section id="records" hidden><small>05 &nbsp; / &nbsp; Record collections</small><h2>Tonight’s crate</h2>
+<p>Choose audio you have permission to play. Your files stay on this device. The queue clears on refresh.</p>
+<input id="picker" aria-label="Choose local audio" type="file" accept="audio/*" multiple><ol id="queue"></ol></section>
+</main>
+<footer><div class="deck"><span class="vinyl" aria-hidden="true"></span><div class="track"><small id="mode">Listening desk</small><strong id="title" role="status">Ready to play</strong></div>
+<div class="row"><button id="toggle" disabled>Play</button><button id="stop" disabled>Stop</button><label>Volume <input type="range" id="volume" min="0" max="100" value="35"></label></div>
+<audio id="audio"></audio></div></footer></body></html>
