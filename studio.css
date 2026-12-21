@@ -1,0 +1,124 @@
+/* Neko FM / public station directory */
+body[data-area=radio]{background:#09090e}
+[data-area=radio] .hero{border:0;border-radius:0;aspect-ratio:3.75;display:flex;margin:1.2rem 0 0}
+[data-area=radio] .scene{background:#090611 url(booth.svg) center 43%/cover no-repeat}
+[data-area=radio] .hero:after{background:linear-gradient(90deg,#090611ee,#0a060ba3 29%,transparent 55%)}
+[data-area=radio] .copy{padding:4%;min-height:0}
+body[data-area=radio] h1,#studioPanel h2{font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.054em}
+body[data-area=radio] h1{font-size:clamp(3rem,5.2vw,5rem);text-transform:uppercase;transform:skewX(-8deg);font-style:normal}
+[data-area=radio] #intro{max-width:32ch}
+[data-area=radio] #eyebrow{color:#ff8c9e}
+main>#studioPanel{margin-top:0}
+#studioPanel h2{font-style:normal;font-size:1.62rem}
+#feature,.connection,.filters{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+#feature{background:linear-gradient(107deg,#320f1a,#17101c 60%,#11101a);padding:1.25rem 1.6rem;border-left:3px solid #db2949}
+#feature h2{margin:.22rem 0}
+#feature small{color:#ff91a0}
+#feature div:nth-child(2){margin-right:auto}
+#feature span:not(.stationArt){font-size:.92rem;color:#d8c3d0}
+#featuredSite{background:#bd183b;color:white;font-weight:700;text-decoration:none;padding:.74rem 1rem;font-size:.92rem}
+#studioPanel button,#studioPanel input,#studioPanel select{border-radius:.25rem}
+#studioPanel .tools{margin:2.2rem 0 1rem}
+#studioPanel .tools h2{font-size:1.96rem}
+#search{width:min(100%,21rem)}
+.filters{gap:.4rem}
+.filters button{border-color:transparent;background:none;color:#d5c3d5}
+.filters button[aria-pressed=true]{background:#341822;color:white;border-bottom-color:#ef3858}
+.connection{padding:.8rem 0;font-size:.86rem;color:#d7c6d1}
+.connection small{color:#cab7f3;letter-spacing:.08em;font-size:.71rem}
+#radioStatus{margin-right:auto;max-width:68ch}
+#check,#forget{background:none;color:#d4bdca;text-decoration:underline;text-underline-offset:.28rem;border:none;padding:.3rem;font-weight:500}
+#stations article{grid-template-columns:4rem minmax(12rem,1fr) 7rem 3rem 9.5rem;gap:1rem;background:linear-gradient(90deg,#19121b,#0f0e14);padding:1rem}
+#stations strong,#stations small{display:block}
+#stations small{margin-top:.25rem;letter-spacing:.06em;font-size:.69rem}
+#stations article>span:nth-child(3){font:600 .83rem monospace;color:#dab4c8}
+#stations article a:last-child{color:#ff97ab;font-weight:600}
+#stations article:focus-within,#stations article:hover{background:#231421}
+#studioPanel p{font-size:.9rem;margin:.8rem 0}
+.stationArt{width:4rem;aspect-ratio:1;display:grid;place-items:center;color:white;font:bold 2rem Georgia;border:1px solid #ffffff2e;box-shadow:inset 0 0 14px #09081085;text-shadow:0 1px 6px #090611}
+#featuredArt .stationArt{width:5rem}
+.moe{background:repeating-radial-gradient(ellipse at 15% 90%,transparent 0 5px,#9af1ee40 6px 7px),linear-gradient(120deg,#244966,#162238)}
+.gen{background:repeating-conic-gradient(from 120deg,#f5827d29 0deg 6deg,transparent 6deg 13deg),radial-gradient(circle,#fa1f31,#670c2a 45%,#16091f)}
+.rad{background:repeating-linear-gradient(125deg,#591a87 0 7px,#321c60 7px 14px)}
+.ani{background:radial-gradient(circle at 80% 30%,#ffde91 0 15%,transparent 16%),linear-gradient(30deg,#9d103b,#c55e4b)}
+#members details[hidden]{display:none}
+#timeline{accent-color:#dc2949;width:100%}
+#elapsed{font:.73rem monospace;color:#f2b6c8;margin-left:.55rem}
+.track{min-width:0}
+footer .controls{gap:.25rem}
+footer .controls button{padding-inline:.68rem}
+footer #seek{width:12%}
+#queue button{margin:.15rem;font-size:.83rem}
+#queue li{border-top:1px solid #34222c;padding:.45rem 0}
+@media(max-width:1050px){
+ footer #seek{width:100%}
+ footer .controls{order:4;flex-basis:100%;justify-content:center}
+ footer .track{flex:1}
+ body{padding-bottom:14rem}
+ #stations article{grid-template-columns:4rem 1fr 3rem 8rem}
+ #stations article>span:nth-child(3){display:none}
+ [data-area=radio] .hero{aspect-ratio:3.1}
+}
+@media(max-width:780px){
+ #studioPanel .tools{gap:.55rem}
+ .connection{gap:.3rem .8rem}
+ [data-area=radio] #eyebrow{font-size:.56rem}
+ #feature{padding:.85rem;gap:.65rem}
+ #feature h2{font-size:1.3rem}
+ #feature div:nth-child(2){flex:1;min-width:9rem}
+ #featuredArt .stationArt{width:3.5rem}
+ #featuredSite,#cycle{padding:.7rem;font-size:.8rem}
+ #stations article{grid-template-columns:3rem minmax(0,1fr) 2.8rem;gap:.4rem .7rem;padding:.85rem .55rem}
+ #stations article>:nth-child(n+3){grid-column:auto}
+ #stations article>span:nth-child(3){display:block;grid-column:2;grid-row:2;font-size:.76rem}
+ #stations article button{grid-column:3;grid-row:1}
+ #stations article a:last-child{grid-row:3;grid-column:2/4;text-align:left;padding:.4rem 0}
+ .stationArt{width:3rem}
+ #stations small{font-size:.64rem}
+ .filters{gap:.25rem}
+ .filters button{font-size:.83rem;padding-inline:.5rem}
+ #elapsed{display:block;margin-left:0}
+ footer .controls button{padding-inline:.55rem;font-size:.81rem}
+ footer #seek{width:25%}
+}
+@media(max-width:660px){
+ [data-area=radio] .hero{aspect-ratio:auto;height:18rem}
+ [data-area=radio] .copy{padding:1rem;justify-content:flex-end}
+ [data-area=radio] .scene{background-position:76% 50%}
+ [data-area=radio] .hero:after{background:linear-gradient(0deg,#0b070eff,transparent 70%)}
+ body[data-area=radio] h1{font-size:2.65rem}
+ [data-area=radio] #intro{font-size:.85rem}
+ #feature div:nth-child(2){min-width:10rem}
+ #feature span:not(.stationArt){font-size:.78rem}
+ #studioPanel .tools{margin-top:1.2rem}
+ #studioPanel .tools h2{font-size:1.45rem}
+ #studioPanel #search{flex:1;min-width:9rem}
+ #genre{max-width:44%;font-size:.8rem;padding:.5rem}
+ footer #seek{width:100%}
+ footer .wrap{gap:.4rem}
+ footer .controls button{padding-inline:.49rem;min-height:38px}
+ #studioPanel .filters{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:370px){footer .controls button{padding-inline:.35rem;font-size:.78rem}}
+
+html{scroll-padding-bottom:15rem}
+#stations article>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:780px){
+ #stations article .stationArt{grid-area:1/1}
+ #stations article div{grid-area:1/2}
+ #stations article>button:nth-child(4){grid-area:1/3}
+ #stations article>span:nth-child(3){grid-area:2/2}
+ #stations article>a:last-child{grid-area:3/2/4/4}
+ footer .wrap{display:grid;grid-template-columns:2rem minmax(0,1fr) 30%;gap:.55rem}
+ footer .wrap .track{min-width:0}
+ footer .controls{grid-area:2/1/3/4}
+ footer .wrap label{grid-area:3/1/4/3}
+ footer .wrap #seek{grid-area:3/3;min-width:0;width:100%}
+ footer .wrap>a{justify-self:end}
+ footer .vinyl{width:2rem}
+}
+[data-area=radio] .hero{width:100%;max-width:100%}
+@media(max-width:800px){
+ [data-area=radio] .hero{aspect-ratio:auto;height:17rem}
+ #studioPanel input,#studioPanel select{font-size:16px}
+}

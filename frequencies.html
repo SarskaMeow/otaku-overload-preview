@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Phantom Frequencies | Otaku Overload</title>
-<link rel="stylesheet" href="frequencies.css"><script defer src="score.js"></script><script defer src="frequencies.js"></script></head>
+<link rel="stylesheet" href="frequencies.css"><link rel="stylesheet" href="studio.css"><script defer src="score.js"></script><script defer src="frequencies.js"></script></head>
 <body>
 <header><div class="wrap"><a class="brand" href="#home"><b>✦</b> Otaku Overload</a><nav aria-label="Music district">
 <a href="#radio">Neko FM</a><a href="#stage">Neon Cat Moon</a><a href="#lounge">Lounge</a><a href="#artists">Artists</a><a href="#records">Records</a></nav><small>Preview</small></div></header>
@@ -14,26 +14,33 @@
 <section id="home" hidden><h2>Phantom Frequencies</h2>
 <p>Welcome to the music district. The illustrated homepage is still private. Music follows you through every room in this preview.</p>
 <div class="doors"><a href="#radio">01 / Neko FM</a><a href="#stage">02 / Neon Cat Moon</a><a href="#lounge">03 / Midnight Resonance Lounge</a><a href="#artists">04 / Artist Archives</a><a href="#records">05 / Record Collections</a></div></section>
-<section id="radio">
-<div class="tools"><h2>Station directory</h2><input type="search" id="search" aria-label="Search stations" placeholder="Search stations"><select id="genre" aria-label="Genre"><option>All genres</option><option>Anime</option><option>J-Pop</option><option>Rock</option><option>Doujin</option><option>Vocaloid</option><option>Anison</option></select><button aria-pressed="false" id="favorites">♡ Favorites</button></div>
-<div id="stations"></div><p id="radioStatus" role="status">Provider links open separately. Playback and availability are unverified. Favorites last for this tab.</p></section>
+<section id="studioPanel">
+<div id="feature"><div id="featuredArt"></div><div><small>Studio pick</small><h2 id="featuredName"></h2><span id="featuredGenre"></span></div><a id="featuredSite" target="_blank" rel="noopener noreferrer">Listen externally ↗</a><button id="cycle">Next pick →</button></div>
+<div class="tools"><h2>Twilight stations</h2><input type="search" id="search" aria-label="Search stations" placeholder="Station, genre or dial"><select id="genre" aria-label="Genre"><option>All genres</option><option>Anime</option><option>J-Pop</option><option>Rock</option><option>Doujin</option><option>Vocaloid</option><option>Anison</option></select></div>
+<div class="filters"><button data-filter="all" aria-pressed="true">All stations</button><button data-filter="favorites" aria-pressed="false" id="favorites">♡ Favorites</button><button data-filter="played" aria-pressed="false">Recently played</button><button data-filter="opened" aria-pressed="false">Opened</button></div>
+<div class="connection"><small id="network"></small><span id="radioStatus" role="status"></span><button id="markPlayed" hidden>I listened</button><button id="check">Check browser</button></div>
+<div id="stations"></div>
+<p>Dial numbers are catalogue labels. Station availability is unverified. The desk controls only audio on this page.</p>
+<p id="privacyNote">Only station IDs are saved in this browser. Recently played uses your confirmations.</p>
+<button id="forget">Clear favorites &amp; history</button>
+</section>
 <section id="stage" hidden>
 <div class="split"><article><small>Instrumental soundcheck · 64 seconds</small><h2>Last Train in Violet</h2><p>Original preview score, played on a shared clock every two minutes. No band recording or performer is featured.</p>
 <div class="row"><button class="primary" id="join">Join soundcheck</button><button id="replay">Replay from start</button><button id="lights" aria-pressed="true">Stage lighting</button></div></article>
-<article><small>Local time · Device clock</small><h2 id="clock"></h2><div id="shows"></div></article></div></section>
+<article><small>Local time · Device clock</small><h2 id="clock"></h2><div id="shows"></div><p id="cue"></p><progress id="timeline" aria-label="Scheduled performance progress" max="64"></progress></article></div></section>
 <section id="lounge" hidden><h2>Midnight Resonance Lounge</h2><p>Choose a continuous ambient chord. Pause, switch rooms or carry the sound with you.</p>
 <div class="doors"><a href="#velvet">Velvet dusk · Warm strings</a><a href="#rain">Violet rain · Soft static</a><a href="#platform">Moonlit platform · Glass bells</a></div></section>
-<section id="room" hidden><a href="#lounge">← Lounge</a><h2 id="roomName"></h2><button id="ambient" class="primary">Listen in this room</button></section>
+<section id="room" hidden><a href="#lounge">← Lounge</a><h2 id="roomName"></h2><label>Desk sleep timer <select id="sleep"><option value="0">Off</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label> <span id="timer"></span><p></p><button id="ambient" class="primary">Listen in this room</button></section>
 <section id="artists" hidden><h2>Featured artist</h2><a class="bill" href="#phantom"><small>EchoHeart / Band profile</small><strong>Girls of Phantom</strong>Meet the four musicians ↗</a></section>
-<section id="phantom" hidden><a href="#artists">← Artist Archives</a><h2>Meet the band</h2>
+<section id="phantom" hidden><a href="#artists">← Artist Archives</a><h2>Meet the band</h2><div class="tools"><input type="search" id="artistFind" aria-label="Search members" placeholder="Name or instrument"><span id="matches" role="status"></span></div>
 <div class="split"><article id="members"></article><article><small>Discography &amp; media</small><h3>Albums and recordings</h3><p>No band recordings or cover art are cleared for this preview.</p><h3>Future releases</h3><p>No release dates have been confirmed here.</p><a href="#stage">Visit the independent venue soundcheck →</a></article></div></section>
 <section id="profile" hidden><a href="#phantom">← Girls of Phantom</a><h2 id="role"></h2><p id="bio"></p><h3>Discography</h3><p>No individual releases, albums or media are listed in the preview.</p><div class="row" id="others"></div></section>
 <section id="records" hidden><div class="tools"><h2>Record collections</h2><label class="button">＋ Add local tracks<input type="file" id="picker" multiple accept="audio/*"></label></div>
-<p>Choose audio you have permission to play. Files, playlists and favorites stay in memory until refresh. Local sleeves are generated designs.</p>
+<p>Choose audio you have permission to play. Files and playlists stay in memory until refresh. Local sleeves are generated designs.</p>
 <div class="split"><div><div class="row"><input id="listname" placeholder="Playlist name" maxlength="40" aria-label="Playlist name"><button id="create">Create playlist</button></div><div class="row"><select id="lists" aria-label="Current playlist"></select><button id="playList">Play list</button></div><div id="shelf"></div></div>
-<article><h3>Up next</h3><ol id="queue"></ol><p role="status" id="notice"></p></article></div></section>
+<article><h3>Up next</h3><ol id="queue"></ol><button id="clearQueue">Clear queue</button><p role="status" id="notice"></p></article></div></section>
 </main>
-<footer><div class="wrap"><span class="vinyl" aria-hidden="true"></span><div class="track"><small id="mode">Listening desk</small><strong id="title" role="status">Choose a sound</strong></div>
-<div class="controls"><button id="prev" aria-label="Previous track">◀</button><button id="toggle" class="primary">Play</button><button id="next" aria-label="Next track">▶</button><button id="stop">Stop</button></div>
+<footer><div class="wrap"><span class="vinyl" aria-hidden="true"></span><div class="track"><small id="mode">Listening desk</small><span id="elapsed"></span><strong id="title" role="status">Choose a sound</strong></div>
+<div class="controls"><button id="prev" aria-label="Previous track">◀</button><button id="toggle" class="primary">Play</button><button id="next" aria-label="Next track">▶</button><button id="stop">Stop</button><button id="mute" aria-pressed="false">Mute</button></div>
 <input id="seek" type="range" aria-label="Track position" min="0" max="100" value="0" step=".1"><label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label><a href="#records" aria-label="Open queue">Queue ↗</a><audio id="audio"></audio></div></footer>
 </body></html>

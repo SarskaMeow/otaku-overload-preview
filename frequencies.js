@@ -28,7 +28,7 @@ for(const [key,[name,role,bio]] of Object.entries(people)){
 }
 const pages={
  home:["Otaku Overload","Public preview","Soundcheck / Music district"],
- radio:["Neko FM","Find your station in the underground.","01 / Phantom Frequencies"],
+ radio:["Neko FM","Anime, J-rock and J-pop from the Twilight dial.","01 / Phantom Frequencies · Radio studio"],
  stage:["Neon Cat Moon","Scheduled electronic instrumental · Join at the current bar or replay.","02 / Concert hall"],
  lounge:["Midnight Resonance","Three rooms. Three shades of night.","03 / Listening lounge"],
  artists:["Artist Archives","The people behind the sound.","04 / EchoHeart"],
@@ -43,7 +43,7 @@ function navigate(){
  const area=room?"lounge":person||page==="phantom"?"artists":page;
  document.body.dataset.area=area;
  document.body.dataset.scene=room?key:area;
- for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==page;
+ for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="radio"?"studioPanel":page);
  for(const a of document.querySelectorAll("nav a")){
   if(a.hash==="#"+area)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  }
@@ -66,40 +66,108 @@ function navigate(){
  tick();
 }
 const directory=[
- ["Gensokyo Radio","Doujin · Rock","https://gensokyoradio.net/"],
- ["R/a/dio","Anime · J-Pop","https://r-a-d.io/"],
- ["LISTEN.moe","Anime · Vocaloid"],
- ["Radio Animu","Anison · J-Pop"]
+ {id:"moe",freq:"98.4 FM",name:"LISTEN.moe (24/7 Anime & Vocaloid)",genre:"Anime & Vocaloid Stream",site:"https://listen.moe/",art:"✦"},
+ {id:"gen",freq:"91.5 FM",name:"Gensokyo Radio (J-Rock & Arrangements)",genre:"Doujin Rock & Arrangements",site:"https://gensokyoradio.net/",art:"花"},
+ {id:"rad",freq:"95.2 FM",name:"R/a/dio (24/7 Anime & J-Pop)",genre:"Anime & J-Pop Broadcast",site:"https://r-a-d.io/",art:"♬"},
+ {id:"ani",freq:"106.8 FM",name:"Radio Animu J-Pop Stream",genre:"Kawaii Beats & Anison Pop",site:"https://www.animu.moe/",art:"音"}
 ];
-const favorites=new Set();
-let only=false;
+const storageKey="otaku-overload-preview.neko.v1";
+const ids=values=>Array.isArray(values)?[...new Set(values.filter(id=>directory.some(s=>s.id===id)))]:[];
+let memory=false,prefs={};
+try{prefs=JSON.parse(localStorage.getItem(storageKey))||{}}catch{memory=true}
+const favorites=new Set(ids(prefs.stars));
+let recent=ids(prefs.played),opened=ids(prefs.opened),view="all",feature=1,selectedStation=null;
+function savePrefs(){
+ try{
+  localStorage.setItem(storageKey,JSON.stringify({stars:[...favorites],played:recent,opened}));
+ }catch{memory=true}
+ if(memory)$("privacyNote").textContent="Storage unavailable. Station choices last only for this visit.";
+}
+function art(s){
+ const icon=el("span",s.art);icon.className="stationArt "+s.id;icon.setAttribute("aria-hidden","true");return icon;
+}
+function featureStation(){
+ const s=directory[feature];
+ $("featuredName").textContent=s.name.split(" (")[0];
+ $("featuredGenre").textContent=s.genre;
+ $("featuredArt").replaceChildren(art(s));
+ $("featuredSite").href=s.site;
+ $("featuredSite").onclick=e=>openProvider(s,e);
+}
+function openProvider(s,e){
+ if(navigator.onLine===false){
+  e.preventDefault();
+  $("radioStatus").textContent="Your browser is offline. Reconnect and try again.";
+  return;
+ }
+ selectedStation=s;
+ opened=[s.id,...opened.filter(id=>id!==s.id)];
+ savePrefs();
+ $("radioStatus").textContent="Opened "+s.name+". Check the provider for playback and song details.";
+ $("markPlayed").hidden=false;
+ $("markPlayed").textContent="I listened · "+s.freq;
+ if(view==="opened")stations();
+}
+$("markPlayed").onclick=()=>{
+ if(!selectedStation)return;
+ recent=[selectedStation.id,...recent.filter(id=>id!==selectedStation.id)];
+ savePrefs();stations();
+ $("markPlayed").hidden=true;
+ $("radioStatus").textContent="Added to recently played on this device.";
+};
 function stations(){
  $("stations").replaceChildren();
- for(const [name,genre,site] of directory){
-  if(only&&!favorites.has(name))continue;
-  if($("genre").selectedIndex&&!genre.includes($("genre").value))continue;
-  if(!(name+" "+genre).toLowerCase().includes($("search").value.trim().toLowerCase()))continue;
-  const row=el("article"),star=button(favorites.has(name)?"♥":"♡",()=>{
-   if(favorites.has(name))favorites.delete(name);else favorites.add(name);
-   stations();
-   (Array.from($("stations").querySelectorAll("button")).find(b=>b.title===name)||$("favorites")).focus();
+ const order=view==="played"?recent:view==="opened"?opened:null;
+ const entries=order?order.map(id=>directory.find(s=>s.id===id)):directory;
+ for(const s of entries){
+  if(view==="favorites"&&!favorites.has(s.id))continue;
+  const label=s.name+" "+s.genre+" "+s.freq;
+  if($("genre").selectedIndex&&!label.includes($("genre").value))continue;
+  if(!label.toLowerCase().includes($("search").value.trim().toLowerCase()))continue;
+  const row=el("article"),star=button(favorites.has(s.id)?"♥":"♡",()=>{
+   if(favorites.has(s.id))favorites.delete(s.id);else favorites.add(s.id);
+   savePrefs();stations();
+   ($("star-"+s.id)||$("favorites")).focus();
   });
-  star.title=name;star.setAttribute("aria-label","Favorite "+name);
-  star.setAttribute("aria-pressed",String(favorites.has(name)));
-  const action=site?link("Open station ↗",site):el("span","Catalogue only");
-  if(site){
-   action.target="_blank";action.rel="noopener noreferrer";
-   action.onclick=()=>{$("radioStatus").textContent=name+" opens externally. Check playback there. This desk continues independently."};
-  }
-  row.append(star,el("strong",name),el("small",genre),action);
+  star.id="star-"+s.id;star.title=s.name;star.setAttribute("aria-label","Favorite "+s.name);
+  star.setAttribute("aria-pressed",String(favorites.has(s.id)));
+  const action=link("Open station ↗",s.site);
+  action.target="_blank";action.rel="noopener noreferrer";
+  action.setAttribute("aria-label","Open "+s.name+" on provider site");
+  action.onclick=e=>openProvider(s,e);
+  const info=el("div");
+  info.append(el("strong",s.name),el("small",s.genre));
+  row.append(art(s),info,el("span",s.freq),star,action);
   $("stations").append(row);
  }
- if(!$("stations").children.length)$("stations").append(el("p","No matches. Try another genre or turn off Favorites."));
+ if(!$("stations").children.length)$("stations").append(el("p",view==="played"&&!recent.length?"After listening on a station site, return here and select “I listened”.":view==="opened"&&!opened.length?"Stations you open appear here.":"No matches. Try another genre or choose All stations."));
 }
 $("search").oninput=$("genre").onchange=stations;
-$("favorites").onclick=()=>{$("favorites").setAttribute("aria-pressed",String(only=!only));stations()};
-stations();
+for(const control of document.querySelectorAll("[data-filter]")){
+ control.onclick=()=>{
+  view=view===control.dataset.filter?"all":control.dataset.filter;
+  for(const item of document.querySelectorAll("[data-filter]"))item.setAttribute("aria-pressed",String(item.dataset.filter===view));
+  stations();
+ };
+}
+$("forget").onclick=()=>{
+ favorites.clear();recent=[];opened=[];selectedStation=null;
+ $("markPlayed").hidden=true;
+ try{localStorage.removeItem(storageKey)}catch{}
+ $("radioStatus").textContent="Station history and favorites cleared.";
+ stations();
+};
+function network(){
+ $("network").textContent=navigator.onLine?"External listening":"Browser offline";
+ $("radioStatus").textContent=navigator.onLine?"Open a station in a separate tab. Its own player shows available track details.":"Offline. Reconnect to open a provider, or play a local record.";
+}
+addEventListener("offline",network);addEventListener("online",network);
+$("check").onclick=network;
+$("cycle").onclick=()=>{feature=(feature+1)%directory.length;featureStation()};
+network();stations();featureStation();
+if(memory)$("privacyNote").textContent="Preferences are temporary in this browser.";
 const audio=$("audio"),vol=$("volume"),toggle=$("toggle"),stop=$("stop");
+let muted=false,sleepUntil=0;
 let ctx,gain,source,queue=[],index=-1,started=null;
 function update(on){
  document.body.classList.toggle("playing",on);
@@ -123,7 +191,7 @@ function clearDesk(){
 }
 function failed(){clearDesk();$("title").textContent="Cannot play this source."}
 function level(){
- audio.volume=Number(vol.value)/100;
+ audio.volume=muted?0:Number(vol.value)/100;audio.muted=muted;
  if(gain)gain.gain.setTargetAtTime(audio.volume*.08,ctx.currentTime,.06);
 }
 vol.oninput=level;level();
@@ -183,6 +251,7 @@ function queueView(){
   const start=button(track.name,()=>choose(i));
   if(index===i)start.setAttribute("aria-current","true");
   item.append(start);
+  if(i>0)item.append(button("Move up",()=>{[queue[i-1],queue[i]]=[queue[i],queue[i-1]];if(index===i)index--;else if(index===i-1)index++;if(index>=0)$("mode").textContent="Record "+(index+1)+" / "+queue.length;queueView()}));
   if(i!==index)item.append(button("Remove",()=>{
    if(index>i)index--;
    queue.splice(i,1);if(index>=0)$("mode").textContent="Record "+(index+1)+" / "+queue.length;queueView();
@@ -279,5 +348,54 @@ $("replay").onclick=()=>{queue=[demo];choose(0)};
 $("lights").onclick=()=>$("lights").setAttribute("aria-pressed",String(!document.body.classList.toggle("dark")));
 document.addEventListener("visibilitychange",tick);
 window.addEventListener("hashchange",navigate);
-setInterval(()=>{if(started!==null||page==="stage")tick()},400);
+setInterval(()=>{if(started!==null||page==="stage")tick();if(sleepUntil)timer();if(page==="stage"&&!document.hidden)stageCue()},400);
 shelf();queueView();navigate();
+
+
+
+
+// Persistent desk and listening-room controls
+
+$("mute").onclick=()=>{
+ muted=!muted;
+ $("mute").setAttribute("aria-pressed",String(muted));
+ $("mute").textContent=muted?"Unmute":"Mute";
+ level();
+};
+function timer(){
+ const remaining=sleepUntil-Date.now();
+ if(sleepUntil&&remaining<=0){
+  clearDesk();queueView();sleepUntil=0;$("sleep").value="0";
+ }
+ $("timer").textContent=sleepUntil?"Desk stops in "+Math.ceil(remaining/60000)+" min":"";
+}
+$("sleep").onchange=()=>{
+ sleepUntil=+$("sleep").value?Date.now()+Number($("sleep").value)*60000:0;
+ timer();
+};
+function stageCue(){
+ const t=(Date.now()%120000)/1000;
+ $("cue").textContent=t>=64?"Doors open":t<8?"Opening chords":t<32?"Rhythm section":t<48?"Upper register":t<56?"Return":"Final chords";
+ $("timeline").value=t>=64?0:t;
+}
+function timeLabel(){
+ const stamp=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+ $("elapsed").textContent=audio.duration&&Number.isFinite(audio.duration)?stamp(audio.currentTime)+" / "+stamp(audio.duration):"";
+}
+audio.addEventListener("timeupdate",timeLabel);
+audio.addEventListener("emptied",timeLabel);
+$("artistFind").oninput=()=>{
+ const term=$("artistFind").value.trim().toLowerCase();
+ let count=0;
+ for(const [key,[name,role]] of Object.entries(people)){
+  const hit=(name+" "+role).toLowerCase().includes(term);
+  $("members").children[Object.keys(people).indexOf(key)].hidden=!hit;
+  if(hit)count++;
+ }
+ $("matches").textContent=count+" members";
+};
+$("clearQueue").onclick=()=>{
+ if(index>=0)clearDesk();
+ queue=[];queueView();$("notice").textContent="Queue cleared. Your playlists are unchanged.";
+};
+stageCue();
