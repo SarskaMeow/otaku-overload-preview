@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Phantom Frequencies | Otaku Overload</title>
-<link rel="stylesheet" href="frequencies.css"><link rel="stylesheet" href="studio.css"><script defer src="score.js"></script><link rel="stylesheet" href="moon.css"><script defer src="events.js"></script><script defer src="frequencies.js"></script></head>
+<link rel="stylesheet" href="frequencies.css"><link rel="stylesheet" href="studio.css"><script defer src="score.js"></script><link rel="stylesheet" href="moon.css"><script defer src="events.js"></script><link rel="stylesheet" href="rooms.css"><script defer src="rooms.js"></script><script defer src="frequencies.js"></script></head>
 <body>
 <header><div class="wrap"><a class="brand" href="#home"><b>✦</b> Otaku Overload</a><nav aria-label="Music district">
 <a href="#radio">Neko FM</a><a href="#stage">Neon Cat Moon</a><a href="#lounge">Lounge</a><a href="#artists">Artists</a><a href="#records">Records</a></nav><small>Preview</small></div></header>
@@ -53,9 +53,26 @@
 <details><summary>Previous performances</summary><p>Each slot replays the same 64-second score.</p><div id="archive"></div></details></div>
 <div class="poster"><small>Artist spotlight</small><h2>Girls of Phantom</h2><p>No concert announced. The demo is independent of the band.</p><a href="#phantom">Visit artist archive →</a></div>
 </div></section>
-<section id="lounge" hidden><h2>Midnight Resonance Lounge</h2><p>Choose a continuous ambient chord. Pause, switch rooms or carry the sound with you.</p>
-<div class="doors"><a href="#velvet">Velvet dusk · Warm strings</a><a href="#rain">Violet rain · Soft static</a><a href="#platform">Moonlit platform · Glass bells</a></div></section>
-<section id="room" hidden><a href="#lounge">← Lounge</a><h2 id="roomName"></h2><label>Desk sleep timer <select id="sleep"><option value="0">Off</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label> <span id="timer"></span><p></p><button id="ambient" class="primary">Listen in this room</button></section>
+<section id="salonPanel" hidden><div id="salon"><small>03　/　Phantom Frequencies</small><h1 id="salonTitle" tabindex="-1">Midnight Resonance<br>Lounge</h1><p>Four rooms for the small hours. Choose a view and shape your mix.</p></div><div id="doors"></div><p>Preview · Room names are provisional. One demo track plus your local records. Music stays with you as you explore.</p></section>
+<section id="room" hidden>
+<div id="retreat">
+<div class="vista"><div id="windowArt"></div><div class="inscription">
+<small>Midnight Resonance　 /　 <span id="roomNumber"></span></small>
+<h1 id="roomName" tabindex="-1"></h1><p id="mood"></p>
+</div></div>
+<div class="roomBar"><a href="#lounge">← Rooms</a><button id="calm" aria-pressed="false">Reduce motion</button><button id="immerse">Fullscreen</button><button id="roomToggle">Play</button><button id="roomStop">Stop</button></div>
+<div class="mix">
+<div><small>Listening selection</small><label>Music <select id="selection"></select></label>
+<button class="primary" id="listen">Play selection</button>
+<label>Music level <input id="musicLevel" type="range" min="0" max="100"></label></div>
+<div><small id="layerName"></small><button id="ambient">Listen in this room</button>
+<label><input id="blend" type="checkbox"> Layer on next play</label>
+<label>Ambience <input type="range" id="layerLevel" min="0" max="100"></label></div>
+<div><small>Wind down</small><label>Desk sleep timer <select id="sleep"><option value="0">Off</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label> <span id="timer"></span>
+<p id="roomStatus" role="status"></p></div></div>
+</div>
+<div class="invite"><small>Listening party　 /　 synchronized demo</small><h2>Last Train in Violet</h2><p>Join the Neon Cat Moon instrumental on its shared clock. Replaces the current mix. No album gathering booked.</p><button id="party">Join in sync</button> <span id="partyTime"></span></div>
+</section>
 <section id="artists" hidden><h2>Featured artist</h2><a class="bill" href="#phantom"><small>EchoHeart / Band profile</small><strong>Girls of Phantom</strong>Meet the four musicians ↗</a></section>
 <section id="phantom" hidden><a href="#artists">← Artist Archives</a><h2>Meet the band</h2><div class="tools"><input type="search" id="artistFind" aria-label="Search members" placeholder="Name or instrument"><span id="matches" role="status"></span></div>
 <div class="split"><article id="members"></article><article><small>Discography &amp; media</small><h3>Albums and recordings</h3><p>No band recordings or cover art are cleared for this preview.</p><h3>Future releases</h3><p>No release dates have been confirmed here.</p><a href="#stage">Visit the independent venue soundcheck →</a></article></div></section>

@@ -10,7 +10,7 @@ const button=(label,fn)=>el("button",label,fn);
 function link(name,href){
  const a=el("a",name);a.href=href;return a;
 }
-const rooms={
+const beds={
  velvet:["Velvet dusk","A low, warm fifth beneath a slow shimmer.",110],
  rain:["Violet rain","Fine rain over an open chord.",146.83],
  platform:["Moonlit platform","A high bell hanging above a low, steady hum.",130.81]
@@ -30,7 +30,7 @@ const pages={
  home:["Otaku Overload","Public preview","Soundcheck / Music district"],
  radio:["Neko FM","Anime, J-rock and J-pop from the Twilight dial.","01 / Phantom Frequencies · Radio studio"],
  stage:["Neon Cat Moon","Scheduled electronic instrumental · Join at the current bar or replay.","02 / Concert hall"],
- lounge:["Midnight Resonance","Three rooms. Three shades of night.","03 / Listening lounge"],
+ lounge:["Midnight Resonance","Four rooms for the small hours.","03 / Listening lounge"],
  artists:["Artist Archives","The people behind the sound.","04 / EchoHeart"],
  phantom:["Girls of Phantom","The fictional rock band at the heart of EchoHeart.","04 / Artist archives"],
  records:["Record Collections","Build a listening queue for this visit.","05 / Personal library"]
@@ -43,15 +43,18 @@ function navigate(){
  const area=room?"lounge":person||page==="phantom"?"artists":page;
  document.body.dataset.area=area;
  document.body.dataset.scene=room?key:area;
- for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="radio"?"studioPanel":page==="stage"?"venuePanel":page);
+ for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="radio"?"studioPanel":page==="stage"?"venuePanel":page==="lounge"?"salonPanel":page);
  for(const a of document.querySelectorAll("nav a")){
   if(a.hash==="#"+area)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  }
  let data=pages[page];
  if(room){
-  data=[...rooms[key].slice(0,2),"03 / Midnight Resonance"];
-  $("roomName").textContent=key==="rain"?"Rain on glass":key==="platform"?"Last departure":"Warm strings";
-  $("ambient").onclick=()=>ambience(key);
+  openRoom(key);
+  data=[rooms[key].title,rooms[key].detail,"03 / Midnight Resonance"];
+ }
+ if($("retreat").classList.contains("immersed")){
+  if(document.fullscreenElement)document.exitFullscreen();
+  roomScreen(false);
  }
  if(person){
   const [name,role,bio]=people[key];
@@ -63,7 +66,7 @@ function navigate(){
  document.title=data[0]+" | Phantom Frequencies";
  window.scrollTo(0,0);
  if(page!=="stage"&&floorPanel.classList.contains("theater")){if(document.fullscreenElement)document.exitFullscreen();theater(false)}
- if(location.hash)$(page==="stage"?"venueName":"headline").focus({preventScroll:true});
+ if(location.hash)$(room?"roomName":page==="lounge"?"salonTitle":page==="stage"?"venueName":"headline").focus({preventScroll:true});
  tick();
 }
 const directory=[
@@ -101,6 +104,7 @@ function openProvider(s,e){
   $("radioStatus").textContent="Your browser is offline. Reconnect and try again.";
   return;
  }
+ if(document.body.classList.contains("playing"))toggle.click();
  selectedStation=s;
  opened=[s.id,...opened.filter(id=>id!==s.id)];
  savePrefs();
@@ -178,10 +182,11 @@ function update(on){
  $("prev").disabled=index<1;
  $("next").disabled=index<0||index+1>=queue.length;
  $("seek").disabled=!source||started!==null;
+ roomState();
 }
 function clearDesk(){
  const old=ctx;
- ctx=gain=null;
+ ctx=gain=null;mixing=false;
  if(old)old.close();
  replaying=false;started=null;index=-1;
  audio.pause();audio.removeAttribute("src");audio.load();
@@ -193,16 +198,21 @@ function clearDesk(){
 function failed(){clearDesk();$("title").textContent="Cannot play this source."}
 function level(){
  audio.volume=muted?0:Number(vol.value)/100;audio.muted=muted;
- if(gain)gain.gain.setTargetAtTime(audio.volume*.08,ctx.currentTime,.06);
+ if(gain)gain.gain.setTargetAtTime((muted?0:layerVolume/100)*.08,ctx.currentTime,.06);
 }
-vol.oninput=level;level();
+vol.oninput=()=>{
+ if(ctx&&!source)layerVolume=Number(vol.value);
+ if(page==="room"){$(ctx&&!source?"layerLevel":"musicLevel").value=vol.value;rememberRoom()}
+ level();
+};level();
 stop.onclick=clearDesk;
 window.addEventListener("pagehide",clearDesk);
-async function ambience(key){
+async function ambience(key,track){
  clearDesk();
- const [name,,hz]=rooms[key];
+ const [name,,hz]=beds[key];
+ let current;
  try{
-  const current=ctx=new AudioContext();
+  current=ctx=new AudioContext();
   gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);
   const ratios=key==="rain"?[1,1.5,2.25]:key==="platform"?[.5,1,3,3.006]:[1,1.5,2,2.002,2.4];
   for(const ratio of ratios){
@@ -218,8 +228,16 @@ async function ambience(key){
    noise.buffer=buffer;noise.loop=true;noise.connect(gain);noise.start();
   }
   level();$("mode").textContent="Lounge";$("title").textContent=name;
-  await current.resume();if(ctx===current)update(true);
- }catch{failed()}
+  const ready=current.resume();
+  if(track){
+   mixing=true;
+   source=URL.createObjectURL(track===demo?soundcheck():track);
+   audio.src=source;$("title").textContent=track.name;
+   $("mode").textContent="Room mix";
+   playFile();
+  }
+  await ready;if(ctx===current)queueView();
+ }catch{if(!current||current===ctx)failed()}
 }
 async function playFile(){
  const key=source;
@@ -231,7 +249,13 @@ toggle.onclick=async()=>{
  if(ctx){
   const current=ctx;
   try{
-   if(current.state==="running")await current.suspend();else await current.resume();
+   if(current.state==="running"){
+    if(mixing)audio.pause();
+    await current.suspend();
+   }else{
+    if(mixing)playFile();
+    await current.resume();
+   }
    if(ctx===current)update(ctx.state==="running");
   }catch{if(ctx===current)failed()}
  }else if(source){
@@ -396,7 +420,7 @@ function venueFailure(){
  clearDesk();queueView();
  $("venueError").textContent="Audio unavailable. Check playback permissions and try Replay.";
 }
-audio.addEventListener("error",()=>{if(audio.error&&(started!==null||replaying))venueFailure()});
+audio.addEventListener("error",()=>{if(audio.error&&mixing)failed();else if(audio.error&&(started!==null||replaying))venueFailure()});
 $("join").onclick=()=>startShow(true);
 $("replay").onclick=()=>startShow(false);
 $("pauseShow").onclick=()=>{if(replaying||started!==null)toggle.click()};
@@ -418,12 +442,12 @@ $("expand").onclick=async()=>{
  if(floorPanel.classList.contains("theater"))return theater(false);
  try{await floorPanel.requestFullscreen()}catch{theater(true)}
 };
-document.addEventListener("fullscreenchange",()=>theater(!!document.fullscreenElement));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.fullscreenElement)theater(false)});
+document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement===floorPanel||floorPanel.classList.contains("theater"))theater(document.fullscreenElement===floorPanel)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.fullscreenElement&&floorPanel.classList.contains("theater"))theater(false)});
 document.addEventListener("visibilitychange",tick);
 window.addEventListener("hashchange",navigate);
-setInterval(()=>{if(started!==null||page==="stage")tick();if(sleepUntil)timer();},400);
-shelf();queueView();navigate();
+setInterval(()=>{if(started!==null||page==="stage")tick();if(sleepUntil)timer();if(page==="room")partyClock();},400);
+initRooms();shelf();queueView();navigate();
 
 
 

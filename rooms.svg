@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480">
+<style>.room{display:none}.room:target{display:inline}</style>
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#090f29"/><stop offset=".6" stop-color="#624270"/><stop offset="1" stop-color="#ed8290"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffc898" stop-opacity=".86"/><stop offset="1" stop-color="#dc2465" stop-opacity="0"/></radialGradient>
+<radialGradient id="blue"><stop stop-color="#95e1ee" stop-opacity=".85"/><stop offset="1" stop-color="#3c8eda" stop-opacity="0"/></radialGradient>
+<linearGradient id="wine" x2=".2" y2="1"><stop stop-color="#a44465"/><stop offset=".18" stop-color="#681d40"/><stop offset=".8" stop-color="#280e29"/><stop offset="1" stop-color="#180d20"/></linearGradient>
+<pattern id="glass" width="34" height="52" patternUnits="userSpaceOnUse"><path fill="#23203e" d="M0 0h34v52H0z"/><path fill="#ad709b" d="M6 4h7v4H6zm13 13h7v4h-7zM6 33h7v4H6z"/><path fill="#efb889" d="M19 4h7v4h-7zM6 17h7v4H6z"/></pattern>
+<pattern id="rainlines" width="71" height="93" patternUnits="userSpaceOnUse"><path stroke="#cce4ff" stroke-opacity=".4" d="M22 7l-5 18m39 3-9 34M13 66l-3 12"/><circle cx="29" cy="49" r="2" fill="#96beda"/></pattern>
+<pattern id="sleeves" width="68" height="96" patternUnits="userSpaceOnUse"><path fill="#351831" d="M0 0h68v96H0z"/><path stroke="#94536a" stroke-width="6" d="M8 4v80M17 4v80m8-80v80m24-80-10 80"/><path stroke="#e2ad87" stroke-width="3" d="M31 8v76m30-80-12 80"/><path stroke="#140d1b" stroke-width="11" d="M0 90h68"/></pattern>
+<g id="city">
+<path fill="url(#night)" d="M0 0h1000v480H0z"/>
+<circle cx="685" cy="124" r="172" fill="url(#blue)"/><circle cx="685" cy="124" r="52" fill="#fff1de"/>
+<path fill="#eed9ff" d="M542 74l2 8 8 2-8 2-2 8-2-8-8-2 8-2zM845 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+<path fill="#55365d" d="M0 204h340v56h65v-36h190v45h60v-41h84v-34h100v60h161v190H0z"/>
+<path fill="url(#glass)" d="M0 168h115v80h65v-34h82v72h106v-96h82v120h92v-82h80v55h146V167h62v-26h33v26h18v97h57V80h62v370H0z"/>
+<path d="M725 344Q661 233 650 132Q639 233 575 344M612 264h76M625 222h50M650 128V71" fill="none" stroke="#f68285" stroke-width="4"/>
+<path d="M0 346H455v-32h132v44h140v-66h138v47h135v141H0Z" fill="#141224"/>
+</g>
+<g id="lamp"><circle r="144" fill="url(#halo)"/><path stroke="#1c0c19" stroke-width="5" d="M0-300V0"/><path fill="#ffb079" stroke="#ffdda1" stroke-width="3" d="M-17-25H17L39 18H-39Z"/><ellipse cy="18" rx="33" ry="5" fill="#fff3b3"/></g>
+<g id="sofa"><rect width="419" height="131" rx="39" fill="url(#wine)" stroke="#d57479"/><path stroke="#3d102a" stroke-width="2" d="M21 12l95 83M104 3l108 92M204 3l105 92M304 3l96 86M14 84l86-81m-8 94 108-94m-8 94 108-94m-8 94 100-87"/>
+<rect x="3" y="91" width="415" height="65" rx="14" fill="url(#wine)"/><rect x="-16" y="59" width="54" height="97" rx="19" fill="url(#wine)"/><rect x="381" y="59" width="54" height="97" rx="19" fill="url(#wine)"/></g>
+<g id="table"><ellipse rx="170" ry="26" fill="#110d1b" stroke="#9b5a57" stroke-width="4"/><path d="M-143 12v90m286-90v90" stroke="#150d18" stroke-width="10"/><circle r="73" cy="-26" fill="url(#halo)"/><path d="M-10 0v-31h20V0z" fill="#ffbd6a"/><ellipse cy="-40" rx="4" ry="10" fill="#fff6cc"/></g>
+</defs>
+<g class="room" id="midnight">
+<use href="#city"/><path d="M0 0h1000v400H0Z M385 352V186a76 136 0 0 1 152 0v166z M557 352V168a120 148 0 0 1 240 0v184z M817 352V186a76 136 0 0 1 152 0v166z" fill-rule="evenodd" fill="#270e21"/>
+<path fill="url(#sleeves)" d="M0 0h339v380H0z"/><use href="#lamp" x="371" y="144"/><use href="#lamp" x="805" y="78"/><use href="#sofa" x="478" y="269"/><use href="#table" x="640" y="438"/>
+</g>
+<g class="room" id="platform"><use href="#city"/>
+<path d="M0 282H1000M0 305H1000M96 282v149m125-149v149m125-149v149m125-149v149m125-149v149m125-149v149m125-149v149m125-149v149" stroke="#09091a" stroke-width="9"/>
+<path d="M0 0Q650 254 1000 0" fill="none" stroke="#100e21" stroke-width="5"/><path d="M0 0Q650 254 1000 0" fill="none" stroke="#ffd2a3" stroke-linecap="round" stroke-width="10" stroke-dasharray="1 55"/>
+<use href="#table" x="771" y="399"/></g>
+<g class="room" id="velvet"><rect width="1000" height="480" fill="url(#sleeves)"/><path fill="#210d19" d="M0 292h1000v188H0z"/><use href="#lamp" x="499" y="134"/><circle cx="744" cy="255" r="194" fill="#090813" stroke="#c57b74" stroke-width="4"/>
+<circle cx="744" cy="255" r="123" fill="none" stroke="#292030" stroke-width="108" stroke-dasharray="1 2"/>
+<circle cx="744" cy="255" r="64" fill="url(#wine)" stroke="#ffa389"/><circle cx="744" cy="255" r="7" fill="#fbc497"/>
+<path d="M946 142v176l-69 42" stroke="#e3bc96" stroke-width="10" fill="none"/><circle cx="946" cy="142" r="26" fill="#1c1526" stroke="#ffe1af"/><use href="#sofa" x="38" y="306"/></g>
+<g class="room" id="rain"><use href="#city"/><rect width="1000" height="480" fill="#0d4863" opacity=".58"/><rect width="1000" height="480" fill="url(#rainlines)"/>
+<path d="M0 206H1000M385 0v384M791 0v384M0 378H1000" stroke="#0b1021" stroke-width="22"/>
+<path d="M0 389H1000V480H0Z" fill="#141629"/><use href="#lamp" x="874" y="126"/>
+<path d="M702 332q60-15 0 34" fill="none" stroke="#eab8ac" stroke-width="10"/><path fill="#cc9a99" d="M620 311H710L697 380H634Z"/><ellipse cx="665" cy="311" rx="45" ry="8" fill="#321726" stroke="#ffdbbb" stroke-width="4"/></g></svg>
