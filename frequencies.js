@@ -42,6 +42,7 @@ function navigate(){
  page=room?"room":person?"profile":Object.hasOwn(pages,key)?key:"radio";
  const area=room?"lounge":person||page==="phantom"?"artists":page;
  document.body.dataset.area=area;
+ document.body.dataset.art=person?key:page;
  document.body.dataset.scene=room?key:area;
  for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="radio"?"studioPanel":page==="stage"?"venuePanel":page==="lounge"?"salonPanel":page);
  for(const a of document.querySelectorAll("nav a")){
@@ -303,6 +304,7 @@ function shelf(){
  $("shelf").replaceChildren();
  for(const [i,track] of tracks.entries()){
   const card=el("article"),play=button(track.name,()=>{queue=tracks.slice();choose(i)});
+  play.dataset.sleeve=track===demo?"demo":"local";
   play.className="cover cover"+collection.indexOf(track)%4;
   play.title="Play "+track.name;
   card.append(play,button("+ Queue",()=>{

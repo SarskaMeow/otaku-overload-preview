@@ -1,7 +1,7 @@
 /* Neko FM / public station directory */
 body[data-area=radio]{background:#09090e}
 [data-area=radio] .hero{border:0;border-radius:0;aspect-ratio:3.75;display:flex;margin:1.2rem 0 0}
-[data-area=radio] .scene{background:#090611 url(booth.svg) center 43%/cover no-repeat}
+[data-area=radio] .scene{background:#090611 var(--studio-art,url(booth.svg)) center 43%/cover no-repeat}
 [data-area=radio] .hero:after{background:linear-gradient(90deg,#090611ee,#0a060ba3 29%,transparent 55%)}
 [data-area=radio] .copy{padding:4%;min-height:0}
 body[data-area=radio] h1,#studioPanel h2{font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.054em}

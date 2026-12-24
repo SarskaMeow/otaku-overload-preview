@@ -2,7 +2,7 @@
 #salonPanel,#room{padding:1.25rem 0 5rem}
 #salon,.vista,#doors a{position:relative;isolation:isolate;background:#160d1a;overflow:hidden;border:1px solid #593147}
 #salon,.inscription{padding:clamp(1.2rem,4vw,4rem)}
-#salon:before,#doors a:before,#windowArt{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0915fa 0%,#100917b8 36%,transparent 74%),var(--view,url(rooms.svg#midnight)) center 48%/cover;z-index:-1}
+#salon:before,#doors a:before,#windowArt{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0915fa 0%,#100917b8 36%,transparent 74%),var(--view,var(--midnight-art,url(rooms.svg#midnight))) center 48%/cover;z-index:-1}
 #salonTitle,#roomName{font-size:clamp(2.65rem,5vw,5rem);color:#fff2e6}
 #salon p,.inscription p{max-width:32ch;color:#f1dfe7}
 #doors{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
@@ -10,9 +10,9 @@
 #doors a:before{background-position:center 53%;transition:transform .6s}
 #doors a:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 28%,#0d0815ea)}
 #doors strong{font:italic bold clamp(1.6rem,2.5vw,2.35rem) Georgia;letter-spacing:-.045em}
-[data-scene=platform],#doors a[href="#platform"]{--view:url(rooms.svg#platform)}
-[data-scene=velvet],#doors a[href="#velvet"]{--view:url(rooms.svg#velvet)}
-[data-scene=rain],#doors a[href="#rain"]{--view:url(rooms.svg#rain)}
+[data-scene=platform],#doors a[href="#platform"]{--view:var(--platform-art,url(rooms.svg#platform))}
+[data-scene=velvet],#doors a[href="#velvet"]{--view:var(--velvet-art,url(rooms.svg#velvet))}
+[data-scene=rain],#doors a[href="#rain"]{--view:var(--rain-art,url(rooms.svg#rain))}
 .vista{min-height:clamp(20rem,36vw,31rem);display:flex;align-items:center}
 .inscription{max-width:50%}
 #windowArt:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 72%,#ffa47c3d,transparent 42%);mix-blend-mode:screen}
@@ -42,7 +42,7 @@
  .mix>div+div{padding-top:1rem;border-top:1px solid #593147}
  .roomBar{padding:.6rem}.roomBar button{padding:.6rem;font-size:.82rem}
  #salon,.vista{min-height:24rem;display:flex;flex-direction:column;justify-content:flex-end;align-items:start}
- #salon:before,#windowArt{background:linear-gradient(transparent 25%,#100918 84%),var(--view,url(rooms.svg#midnight)) 76% top/auto 80% no-repeat}
+ #salon:before,#windowArt{background:linear-gradient(transparent 25%,#100918 84%),var(--view,var(--midnight-art,url(rooms.svg#midnight))) 76% top/auto 80% no-repeat}
  .inscription{max-width:none}
  #salon p,.inscription p{margin:.4rem 0}
  #doors a{padding:1rem}

@@ -1,0 +1,68 @@
+/* Only define --NAME-wide and --NAME-phone after both crops pass review.
+   Keep the existing fallback when neither property exists. */
+:root{
+ --studio-art:var(--studio-wide);
+ --hall-art:var(--hall-wide);
+ --stage-art:var(--stage-wide);
+ --poster-art:var(--poster-wide);
+ --midnight-art:var(--midnight-wide);
+ --platform-art:var(--platform-wide);
+ --rain-art:var(--rain-wide);
+ --velvet-art:var(--velvet-wide);
+}
+[data-art=home]{--scene-art:var(--entrance-wide)}
+[data-art=artists]{--scene-art:var(--archives-wide)}
+[data-art=phantom]{--scene-art:var(--band-wide)}
+[data-art=nekomi]{--scene-art:var(--nekomi-wide)}
+[data-art=sera]{--scene-art:var(--sera-wide)}
+[data-art=akari]{--scene-art:var(--akari-wide)}
+[data-art=aoi]{--scene-art:var(--aoi-wide)}
+[data-art=records]{--scene-art:var(--records-wide)}
+[data-sleeve=demo]{--sleeve-art:var(--demo-wide)}
+[data-sleeve=local]{--sleeve-art:var(--local-wide)}
+@media(max-width:740px){
+ :root{
+  --studio-art:var(--studio-phone,var(--studio-wide));
+  --hall-art:var(--hall-phone,var(--hall-wide));
+  --stage-art:var(--stage-phone,var(--stage-wide));
+  --poster-art:var(--poster-phone,var(--poster-wide));
+  --midnight-art:var(--midnight-phone,var(--midnight-wide));
+  --platform-art:var(--platform-phone,var(--platform-wide));
+  --rain-art:var(--rain-phone,var(--rain-wide));
+  --velvet-art:var(--velvet-phone,var(--velvet-wide));
+ }
+ [data-art=home]{--scene-art:var(--entrance-phone,var(--entrance-wide))}
+ [data-art=artists]{--scene-art:var(--archives-phone,var(--archives-wide))}
+ [data-art=phantom]{--scene-art:var(--band-phone,var(--band-wide))}
+ [data-art=nekomi]{--scene-art:var(--nekomi-phone,var(--nekomi-wide))}
+ [data-art=sera]{--scene-art:var(--sera-phone,var(--sera-wide))}
+ [data-art=akari]{--scene-art:var(--akari-phone,var(--akari-wide))}
+ [data-art=aoi]{--scene-art:var(--aoi-phone,var(--aoi-wide))}
+ [data-art=records]{--scene-art:var(--records-phone,var(--records-wide))}
+ [data-sleeve=demo]{--sleeve-art:var(--demo-phone,var(--demo-wide))}
+ [data-sleeve=local]{--sleeve-art:var(--local-phone,var(--local-wide))}
+}
+.artNote{display:none}
+.theater .artNote,.immersed .artNote{display:block;text-align:center;padding:.35rem}
+@media(prefers-reduced-motion:reduce){
+ #doors a:before,.rig:after,#windowArt:after{transition:none;animation:none}
+}
+/* These layers remain transparent until an authorized crop is set. */
+#home .doors a,.stationArt{position:relative;isolation:isolate}
+#home .doors a:before,.stationArt:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:center/cover no-repeat var(--tile,none)}
+#home a[href="#radio"]{--tile:var(--gate-radio-wide)}
+#home a[href="#stage"]{--tile:var(--gate-stage-wide)}
+#home a[href="#lounge"]{--tile:var(--gate-lounge-wide)}
+#home a[href="#artists"]{--tile:var(--gate-artists-wide)}
+#home a[href="#records"]{--tile:var(--gate-records-wide)}
+.stationArt.moe{--tile:var(--station-moe)}
+.stationArt.gen{--tile:var(--station-gen)}
+.stationArt.rad{--tile:var(--station-rad)}
+.stationArt.ani{--tile:var(--station-ani)}
+@media(max-width:740px){
+ #home a[href="#radio"]{--tile:var(--gate-radio-phone,var(--gate-radio-wide))}
+ #home a[href="#stage"]{--tile:var(--gate-stage-phone,var(--gate-stage-wide))}
+ #home a[href="#lounge"]{--tile:var(--gate-lounge-phone,var(--gate-lounge-wide))}
+ #home a[href="#artists"]{--tile:var(--gate-artists-phone,var(--gate-artists-wide))}
+ #home a[href="#records"]{--tile:var(--gate-records-phone,var(--gate-records-wide))}
+}

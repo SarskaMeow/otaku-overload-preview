@@ -17,7 +17,7 @@ small{font:bold .75rem/1.5 monospace;text-transform:uppercase;letter-spacing:.13
 header small{border:1px solid #83415b;border-radius:2rem;padding:.35rem .85rem}
 .hero{position:relative;isolation:isolate;overflow:hidden;margin:1.65rem 0 2rem;border:1px solid #67304b;border-radius:.7rem;background:#190e1d}
 .scene,.beams{position:absolute;inset:0;z-index:-2}
-.scene{background:center 48%/cover url(district.svg)}
+.scene{background:center 48%/cover var(--scene-art,url(district.svg))}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100a18 2%,#180b22da 30%,transparent 70%);z-index:-1}
 .copy{padding:clamp(2rem,5vw,4rem);min-height:clamp(19rem,30vw,25rem);display:flex;align-items:flex-start;flex-direction:column;justify-content:center;text-shadow:0 3px 14px #150921}
 .copy small{color:#ff9faf}
@@ -57,7 +57,7 @@ details{padding:.8rem;margin-bottom:.6rem}summary{cursor:pointer;font-weight:bol
 [data-area=records] .scene{filter:hue-rotate(25deg)}
 #shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(13rem,100%),1fr));gap:.7rem}
 #shelf article{padding:.5rem}#shelf select{grid-column:1/-1}
-#shelf .cover{display:block;width:100%;aspect-ratio:1;text-align:left;font:italic bold 1.6rem Georgia;background:linear-gradient(15deg,#120a1c,transparent),url(district.svg) 83%/cover;margin-bottom:.45rem}
+#shelf .cover{display:block;width:100%;aspect-ratio:1;text-align:left;font:italic bold 1.6rem Georgia;background:linear-gradient(15deg,#120a1c,transparent),var(--sleeve-art,url(district.svg)) 83%/cover;margin-bottom:.45rem}
 #shelf .cover1{filter:hue-rotate(235deg)}#shelf .cover2{filter:hue-rotate(300deg)}#shelf .cover3{filter:grayscale(1)}
 #records .row{margin-bottom:1rem}.button input{width:1px;height:1px;opacity:0;position:absolute}
 #queue{padding-left:1.5rem}#queue li{margin:.4rem 0}
