@@ -3,49 +3,57 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Phantom Frequencies | Otaku Overload</title>
-<link rel="stylesheet" href="frequencies.css"><link rel="stylesheet" href="studio.css"><script defer src="score.js"></script><link rel="stylesheet" href="moon.css"><script defer src="events.js"></script><link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="art.css"><script defer src="rooms.js"></script><script defer src="frequencies.js"></script><link rel="stylesheet" href="global.css"><script defer src="global.js"></script></head>
+<link rel="stylesheet" href="frequencies.css"><link rel="stylesheet" href="studio.css"><script defer src="score.js"></script><link rel="stylesheet" href="moon.css"><script defer src="events.js"></script><link rel="stylesheet" href="rooms.css"><link rel="stylesheet" href="art.css"><script defer src="rooms.js"></script><script defer src="frequencies.js"></script><link rel="stylesheet" href="global.css"><script defer src="global.js"></script><link rel="stylesheet" href="world.css"><script defer src="programme.js"></script><script defer src="world.js"></script></head>
 <body>
 <header id="mast"><div class="wrap">
 <a class="brand" href="#home"><b>✦</b> Otaku Overload</a>
 <button id="drawer" aria-controls="globalNav" aria-expanded="false">☰ Menu</button>
 <nav id="globalNav" aria-label="Main">
 <a href="#home">Home</a>
-<details><summary>Music</summary><div>
-<a href="#music">Phantom Frequencies</a><a href="#radio">Neko FM</a><a href="#lounge">Midnight Resonance Lounge</a><a href="#artists">Artist Archives</a><a href="#records">Record Collections</a>
-</div></details>
-<details><summary>Concerts</summary><div>
-<a href="#stage">Neon Cat Moon</a><a href="#upcoming">Upcoming performances</a><a href="#calendar">Event calendar</a><a href="#history">Performance archives</a>
-</div></details>
-<a href="#otaku">Otaku</a><a class="flagship" href="#phantom">Girls of Phantom</a><a href="#echo">EchoHeart</a><a href="#community">Community</a>
+<a href="#music">Music</a><a href="#podcasts">Podcasts</a><a href="#otaku">Otaku</a><a href="#mysteries">Mysteries</a><a href="#community">Community</a><a class="flagship" href="#phantom">Girls of Phantom</a><a href="#echo">EchoHeart</a>
 </nav>
-<button id="account" aria-label="My Sanctuary" aria-haspopup="dialog"><span></span></button>
+<button id="find" aria-label="Search destinations">⌕</button><button id="account" aria-label="My Sanctuary" aria-haspopup="dialog"><span></span></button>
 </div></header>
-<dialog id="sanctuary"><form method="dialog"><small>Personal space</small><h2>My Sanctuary</h2><p>Accounts, balances and purchases are disabled in this review. Your station favorites stay on this device.</p><button>Close</button></form></dialog>
-<nav id="localNav" class="wrap" aria-label="Music district"><a href="#music">Beyond the Sound.</a><a href="#radio">Neko FM</a><a href="#lounge">Lounge</a><a href="#artists">Artists</a><a href="#records">Records</a><small>Temporary artwork</small></nav>
+<dialog id="finder"><form method="dialog"><button>Close</button><h2>Where to?</h2><input id="searchAll" type="search" placeholder="Search the district" aria-label="Search destinations" autofocus><div id="results"></div></form></dialog><dialog id="sanctuary"><form method="dialog"><small>Personal space</small><h2>My Sanctuary</h2><p><a href="#records">Records & playlists</a> · <a href="#radio">Station favorites</a> · <a href="#podcasts">Saved podcast</a> · <a href="#mysteries">Case file</a></p><p id="achievements"></p><label><input type="checkbox" id="rest"> Reduce visual effects</label><p><a href="#community">Help & safety</a></p><p>Accounts, balances and purchases are disabled in this review. Your station favorites stay on this device.</p><button>Close</button></form></dialog>
+<nav id="localNav" class="wrap" aria-label="Music district"><a href="#music">Beyond the Sound.</a><a href="#radio">Neko FM</a><a href="#stage">Concerts</a><a href="#lounge">Lounge</a><a href="#artists">Artists</a><a href="#records">Records</a><small>Private study</small></nav>
 <main class="wrap">
 <div class="hero"><div class="beams"></div><div class="scene"></div><div class="copy"><small id="eyebrow"></small><h1 id="headline" tabindex="-1"></h1><p id="intro"></p></div></div>
 <section id="front" hidden>
-<div class="street">
+<div class="street living">
 <div><small>Phantom Underground　 /　 夜の街</small>
 <h1 id="welcome" tabindex="-1">Otaku <em>Overload</em></h1>
 <p>Follow the music through the backstreets of anime, stories and Japanese culture.</p>
 <a class="redLink" href="#otaku">Explore Otaku　↗</a> <a href="#music">Music district →</a></div>
-<span class="proof">Private layout study</span>
+<span class="proof">Phantom Underground</span>
 </div>
 <div class="ticker"><small>☾　Neon Cat Moon</small><span>Last Train in Violet · Scheduled demo</span><b id="nextTime"></b><a href="#calendar">Calendar ↗</a></div>
-<div class="featureSpread"><a href="#phantom" class="bandPhoto"><small>EchoHeart　 /　 Artist spotlight</small><strong>Girls of Phantom</strong><span>Meet the four　→</span></a>
+<div class="headlines"><a href="#mysteries"><small>Happening now · Fiction</small><strong>Room 302</strong>Investigate the phantom chime →</a><a href="#podcasts"><small>Original podcast</small><strong>EchoHeart Whisper</strong>Start with episode one →</a><a href="#otaku"><small>Otaku field notes</small><strong>Between the panels</strong>Read the manga guide →</a></div><div class="featureSpread"><a href="#phantom" class="bandPhoto"><small>EchoHeart　 /　 Artist spotlight</small><strong>Girls of Phantom</strong><span>Meet the four　→</span></a>
 <div class="editor"><small>After dark　 /　 Editor’s pick</small><h2 id="pickName"></h2><p id="pickText"></p><a id="pickLink"></a><button id="rotate" aria-label="Next editorial pick">Next ↝</button></div></div>
 <div class="streetTitle"><h2>Explore the district</h2><small>Six stops　 /　 One night</small></div>
-<div class="alley"><a href="#music"><small>01　↗</small>Phantom Frequencies</a><a href="#echo"><small>02　↗</small>EchoHeart</a><a href="#otaku"><small>03　↗</small>Otaku Discovery</a><a href="#stage"><small>04　↗</small>Concerts</a><a href="#community"><small>05　↗</small>Community notice</a><a href="#records"><small>06　↗</small>Record Collections</a></div>
+<div class="alley"><a href="#music"><small>01　↗</small>Phantom Frequencies</a><a href="#echo"><small>02　↗</small>EchoHeart</a><a href="#otaku"><small>03　↗</small>Otaku Discovery</a><a href="#mysteries"><small>04　↗</small>Mysteries</a><a href="#community"><small>05　↗</small>Community notice</a><a href="#records"><small>06　↗</small>Record Collections</a></div>
 <p class="news"><strong>Community notice</strong>　Public discussions and messaging remain closed. <a href="#community">Read the announcement →</a></p>
 </section>
-<section id="journal" hidden><small id="kicker"></small><h1 id="journalTitle" tabindex="-1"></h1><p id="story"></p><a id="storyLink"></a></section>
-<section id="musicPanel" hidden><h2>Phantom Frequencies</h2>
-<p>Beyond the Sound. Keep listening as you explore the district.</p>
-<div class="doors"><a href="#radio">01 / Neko FM</a><a href="#stage">02 / Neon Cat Moon</a><a href="#lounge">03 / Midnight Resonance Lounge</a><a href="#artists">04 / Artist Archives</a><a href="#records">05 / Record Collections</a></div></section>
-<section id="studioPanel">
+<section id="journal" hidden>
+<div id="journalArt" class="living"></div><div class="paper"><small id="kicker"></small><h1 id="journalTitle" tabindex="-1"></h1><p id="story"></p><a id="storyLink"></a></div>
+<div id="features"></div></section>
+<section id="musicPanel" hidden>
+<div class="musicLead living"><small>Music district</small><h1>Phantom<br>Frequencies</h1><p>Beyond the Sound.</p><a class="redLink" href="#radio">Explore Neko FM ↗</a></div>
+<div class="ticker"><a href="#calendar">Neon Cat Moon →</a><b id="concertClock"></b><a href="#history">Performance archive</a></div>
+<div class="passes"><a href="#radio">Neko FM</a><a href="#stage">Neon Cat Moon</a><a href="#lounge">Midnight Resonance</a><a href="#artists">Artist Archives</a><a href="#records">Record Collections</a></div>
+<div class="reading"><div><small>Twilight dial · external stations</small><div id="dial"></div><p id="recent"></p></div><div><small>Listening notes</small><h2>After the encore</h2><p>Take the instrumental demo to <a href="#platform">Moonlit Terrace</a> or find a quiet corner in <a href="#rain">Rainfall Sanctuary</a>.</p><a href="#phantom">Featured artist · Girls of Phantom →</a></div></div></section>
+<section id="podHub" hidden>
+<div class="podLead"><div class="living" id="podArt"></div><div><small>Original productions　/　Campus radio</small><h1>EchoHeart<br>Whisper</h1><p>Three minutes between classes with Nekomi, Akari, Sera and Aoi. Hear the band introduce themselves in their own voices.</p>
+<button id="playPod" class="primary">Play episode 1</button> <button id="savePod" aria-pressed="false">♡ Save</button>
+<p id="podState" role="status"></p></div></div>
+<div class="reading"><div><small>Episode archive　/　01</small><h2><a href="#episode">The first broadcast</a></h2><p>EchoHeart Whisper · Episode 1 · Prerecorded</p><progress id="podProgress" aria-label="Episode position" max="186"></progress><p>No further premieres scheduled.</p></div>
+<div><small>Show notes</small><h3>Inside the studio</h3><p>Nekomi opens the show. Listen for the change of voice as each musician takes the microphone. The studio illustration features our fictional guide Hana, separate from the recorded cast.</p><a href="#phantom">Meet the speakers →</a></div></div>
+<div id="chapters"></div></section>
+<section id="caseDesk" hidden>
+<div class="caseLead living"><div><small>Underground BBS　 /　 Scripted fiction</small><h1>The phantom<br>chime</h1><p id="caseTitle"></p><p id="clueTime"></p><button id="investigate">Enter investigation ↓</button></div></div>
+<div class="reading"><div><h2>Evidence log</h2><label>Case file <select id="caseMode"><option>Current week</option><option>Archive · complete replay</option></select></label><p>Guest investigation · Observation and deduction</p><div id="threads" tabindex="0" aria-label="Released posts"></div></div>
+<div><small>Investigator’s desk</small><h2>Crack the code</h2><p>Find the time of day and room number. Separate the two with an underscore.</p><form id="decoder"><input id="answer" aria-label="Case passcode" required maxlength="60"> <button>Check</button></form><p id="verdict" role="status"></p><label>Notes on this device<textarea id="notes" maxlength="2500"></textarea></label><h3>Pinned evidence</h3><ol id="pins"></ol><button id="clearNotes">Clear notebook</button></div></div></section><section id="studioPanel">
 <div id="feature"><div id="featuredArt"></div><div><small>Studio pick</small><h2 id="featuredName"></h2><span id="featuredGenre"></span></div><a id="featuredSite" target="_blank" rel="noopener noreferrer">Listen externally ↗</a><button id="cycle">Next pick →</button></div>
 <div class="tools"><h2>Twilight stations</h2><input type="search" id="search" aria-label="Search stations" placeholder="Station, genre or dial"><select id="genre" aria-label="Genre"><option>All genres</option><option>Anime</option><option>J-Pop</option><option>Rock</option><option>Doujin</option><option>Vocaloid</option><option>Anison</option></select></div>
 <div class="filters"><button data-filter="all" aria-pressed="true">All stations</button><button data-filter="favorites" aria-pressed="false" id="favorites">♡ Favorites</button><button data-filter="played" aria-pressed="false">Recently played</button><button data-filter="opened" aria-pressed="false">Opened</button></div>
@@ -56,7 +64,7 @@
 <button id="forget">Clear favorites &amp; history</button>
 </section>
 <section id="venuePanel" hidden>
-<div class="marquee">
+<div class="marquee"><div class="technician" role="img" aria-label="Misato at the lighting desk"></div>
 <div><small>Phantom Frequencies　 /　 Live house 02 · Demo</small><h1 tabindex="-1" id="venueName">Neon Cat Moon</h1></div>
 <button id="enterFloor">Enter the floor ↓</button>
 </div>
@@ -104,16 +112,16 @@
 </div>
 <div class="invite"><small>Listening party　 /　 synchronized demo</small><h2>Last Train in Violet</h2><p>Join the Neon Cat Moon instrumental on its shared clock. Replaces the current mix. No album gathering booked.</p><button id="party">Join in sync</button> <span id="partyTime"></span></div>
 </section>
-<section id="artists" hidden><h2>Featured artist</h2><a class="bill" href="#phantom"><small>EchoHeart / Band profile</small><strong>Girls of Phantom</strong>Meet the four musicians ↗</a></section>
-<section id="phantom" hidden><a href="#artists">← Artist Archives</a><h2>Meet the band</h2><div class="tools"><input type="search" id="artistFind" aria-label="Search members" placeholder="Name or instrument"><span id="matches" role="status"></span></div>
+<section id="artists" hidden><h2>In focus</h2><label>Search the archive <input id="archiveSearch" type="search" placeholder="Artist or instrument"></label><p id="archiveResults"></p><a class="bill" href="#phantom"><small>EchoHeart / Band profile</small><strong>Girls of Phantom</strong>Meet the four musicians ↗</a></section>
+<section id="phantom" hidden><div class="bandLead"><small>EchoHeart　✦　Official artist profile</small><h1>Girls of<br>Phantom</h1><a href="#episode">Hear the band on Whisper →</a></div><div id="lineup"></div><a href="#artists">← Artist Archives</a><h2>Meet the band</h2><div class="tools"><input type="search" id="artistFind" aria-label="Search members" placeholder="Name or instrument"><span id="matches" role="status"></span></div>
 <div class="split"><article id="members"></article><article><small>Discography &amp; media</small><h3>Albums and recordings</h3><p>No band recordings or cover art are cleared for this preview.</p><h3>Future releases</h3><p>No release dates have been confirmed here.</p><a href="#stage">Visit the independent venue soundcheck →</a></article></div></section>
 <section id="profile" hidden><a href="#phantom">← Girls of Phantom</a><h2 id="role"></h2><p id="bio"></p><h3>Discography</h3><p>No individual releases, albums or media are listed in the preview.</p><div class="row" id="others"></div></section>
-<section id="records" hidden><div class="tools"><h2>Record collections</h2><label class="button">＋ Add local tracks<input type="file" id="picker" multiple accept="audio/*"></label></div>
+<section id="records" hidden><input type="search" id="recordSearch" placeholder="Search records" aria-label="Search records"><div class="tools"><h2>Record collections</h2><label class="button">＋ Add local tracks<input type="file" id="picker" multiple accept="audio/*"></label></div>
 <p>Choose audio you have permission to play. Files and playlists stay in memory until refresh. Local sleeves are generated designs.</p>
 <div class="split"><div><div class="row"><input id="listname" placeholder="Playlist name" maxlength="40" aria-label="Playlist name"><button id="create">Create playlist</button></div><div class="row"><select id="lists" aria-label="Current playlist"></select><button id="playList">Play list</button></div><div id="shelf"></div></div>
 <article><h3>Up next</h3><ol id="queue"></ol><button id="clearQueue">Clear queue</button><p role="status" id="notice"></p></article></div></section>
 </main>
-<footer><div class="wrap"><span class="vinyl" aria-hidden="true"></span><div class="track"><small id="mode">Listening desk</small><span id="elapsed"></span><strong id="title" role="status">Choose a sound</strong></div>
+<dialog id="sources"><form method="dialog"><button>Close</button><h2>Listening desk</h2><p><a href="#radio">Stations</a> · <a href="#records">Collection</a> · <a href="#stage">Venue</a> · <a href="#podcasts">Podcasts</a></p><button type="button" id="restore">Restore last session</button> <button type="button" id="shuffle">Shuffle upcoming</button> <label><input type="checkbox" id="again"> Repeat queue track</label><ol id="upNext"></ol></form></dialog><footer><div class="wrap"><span class="vinyl" aria-hidden="true"></span><div class="track"><small id="mode">Listening desk</small><span id="elapsed"></span><strong id="title" role="status">Choose a sound</strong></div>
 <div class="controls"><button id="prev" aria-label="Previous track">◀</button><button id="toggle" class="primary">Play</button><button id="next" aria-label="Next track">▶</button><button id="stop">Stop</button><button id="mute" aria-pressed="false">Mute</button></div>
-<input id="seek" type="range" aria-label="Track position" min="0" max="100" value="0" step=".1"><label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label><a href="#records" aria-label="Open queue">Queue ↗</a><audio id="audio"></audio></div></footer>
+<input id="seek" type="range" aria-label="Track position" min="0" max="100" value="0" step=".1"><label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label><button id="sourceMenu">Queue</button><button id="mini" aria-label="Compact player" aria-pressed="false">−</button><audio id="audio"></audio></div></footer>
 </body></html>

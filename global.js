@@ -1,8 +1,8 @@
 "use strict";
 const entries={
- otaku:["Otaku discovery　 /　 Field note 01","The summer festival","Look for the rows of paper lanterns in the festival illustration. At a Japanese summer matsuri, stalls called yatai often sell snacks and offer small games. In a manga panel, try reading the scene from the nearest stall to the distant crowd. Which detail tells you where the next scene will happen?","echo","Explore EchoHeart"],
- echo:["EchoHeart　 /　 Original universe","Behind the music","Girls of Phantom are at the heart of EchoHeart. Start with the band, then explore the individual profiles of Nekomi, Sera, Akari and Aoi.","phantom","Meet Girls of Phantom"],
- community:["Community　 /　 Notice board","Before the doors open","Chat, account access and direct messages are closed in this preview. You can still explore the district, listen privately and join scheduled demo performances.","home","Return to the district"],
+ otaku:["Otaku discovery　 /　 Field note 01","Between the panels","Follow a manga page with your finger. Where does the artist let time slow down? Try the panel challenge with an imaginary scene from the district.","echo","Explore EchoHeart"],
+ echo:["EchoHeart　 /　 Original universe","EchoHeart","Girls of Phantom are at the heart of EchoHeart. Start with the band, then explore the individual profiles of Nekomi, Sera, Akari and Aoi.","phantom","Meet Girls of Phantom"],
+ community:["Community　 /　 Notice board","The café board","Chat, account access and direct messages are closed in this preview. You can still explore the district, listen privately and join scheduled demo performances.","home","Return to the district"],
  radio:["Music　 /　 Studio","Neko FM","Browse the Twilight dial and keep your favorite stations on this device.","radio","Visit the studio"],
  lounge:["Music　 /　 Listening rooms","Midnight Resonance","Settle into one of four listening rooms with the demo or a record of your own.","lounge","Choose a room"]
 };
@@ -27,7 +27,7 @@ function drawerState(open){
  drawer.setAttribute("aria-expanded",String(open));
  drawer.textContent=open?"× Close":"☰ Menu";
  menu.classList.toggle("opened",open);
- for(const item of document.querySelectorAll("main,footer,#localNav,#account,.brand"))item.inert=open;
+ for(const item of document.querySelectorAll("main,footer,#localNav,#account,#find,.brand"))item.inert=open;
  if(!open)groups.forEach(group=>group.open=false);
 }
 drawer.onclick=()=>drawerState(!menu.classList.contains("opened"));
@@ -53,7 +53,7 @@ menu.addEventListener("click",e=>{
 $("account").onclick=()=>$("sanctuary").showModal();
 function globalRoute(key){
  drawerState(false);
- $("localNav").hidden=!["music","radio","lounge","room","artists","records"].includes(page);
+ $("localNav").hidden=!["music","stage","radio","lounge","room","artists","records"].includes(page);
  if(["otaku","community","echo"].includes(page)){
   const [tag,title,body,route,label]=entries[page];
   $("kicker").textContent=tag;$("journalTitle").textContent=title;
@@ -68,6 +68,6 @@ function globalRoute(key){
  }
  tonight();
 }
-editorial();navigate();
+editorial();
 setInterval(tonight,1000);
 document.addEventListener("visibilitychange",tonight);

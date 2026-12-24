@@ -27,6 +27,9 @@ for(const [key,[name,role,bio]] of Object.entries(people)){
  $("members").append(d);
 }
 const pages={
+ podcasts:["Podcasts","EchoHeart Whisper","Original productions"],
+ episode:["EchoHeart Whisper","Episode one","Podcasts"],
+ mysteries:["Mysteries","The phantom chime","Underground BBS"],
  home:["Otaku Overload","","Phantom Underground"],
  music:["Phantom Frequencies","Beyond the Sound.","Music district"],
  otaku:["Otaku Discovery","","Otaku"],echo:["EchoHeart","","Original universe"],community:["Community","","Notices"],
@@ -47,7 +50,7 @@ function navigate(){
  document.body.dataset.area=area;
  document.body.dataset.art=person?key:page;
  document.body.dataset.scene=room?key:area;
- for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(["otaku","echo","community"].includes(page)?"journal":page==="home"?"front":page==="music"?"musicPanel":page==="radio"?"studioPanel":page==="stage"?"venuePanel":page==="lounge"?"salonPanel":page);
+ for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="mysteries"?"caseDesk":["episode","podcasts"].includes(page)?"podHub":["otaku","echo","community"].includes(page)?"journal":page==="home"?"front":page==="music"?"musicPanel":page==="radio"?"studioPanel":page==="stage"?"venuePanel":page==="lounge"?"salonPanel":page);
  for(const a of document.querySelectorAll("nav a")){
   if(a.hash==="#"+(person?"phantom":room?"lounge":key||"home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  }
@@ -73,6 +76,7 @@ function navigate(){
  if(location.hash)$(page==="home"?"welcome":["otaku","echo","community"].includes(page)?"journalTitle":room?"roomName":page==="lounge"?"salonTitle":page==="stage"?"venueName":"headline").focus({preventScroll:true});
  tick();
  globalRoute(key);
+ district(key);
 }
 const directory=[
  {id:"moe",freq:"98.4 FM",name:"LISTEN.moe (24/7 Anime & Vocaloid)",genre:"Anime & Vocaloid Stream",site:"https://listen.moe/",art:"✦"},
@@ -190,6 +194,7 @@ function update(on){
  roomState();
 }
 function clearDesk(){
+ endSession();
  const old=ctx;
  ctx=gain=null;mixing=false;
  if(old)old.close();
@@ -347,6 +352,7 @@ $("prev").onclick=()=>choose(index-1);
 $("next").onclick=()=>choose(index+1);
 audio.onended=()=>{
  if(!audio.ended)return;
+ if(index>=0&&$("again").checked){audio.currentTime=0;playFile();return}
  if(index>=0&&queue[index+1])choose(index+1);
  else {clearDesk();queueView()}
 };
@@ -414,6 +420,7 @@ function startShow(scheduled){
  $("venueError").textContent="";
  try{
   const media=moonShow.render();
+  saveSession();
   clearDesk();replaying=!scheduled;
   if(scheduled)started=slot.start;
   source=URL.createObjectURL(media);audio.src=source;
