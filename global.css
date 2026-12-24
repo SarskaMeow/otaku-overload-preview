@@ -1,0 +1,86 @@
+:root{--ink:#0b090f;--paper:#fff1e3;--rose:#f54768;--rule:#563545;--serif:Georgia,serif}
+#mast{position:relative;z-index:12}
+#mast .wrap{padding:.7rem 0}
+#mast .brand{white-space:nowrap}
+#globalNav{gap:clamp(.8rem,1.45vw,1.6rem)}
+#globalNav details{background:none;padding:0;position:relative;border:0}
+#globalNav summary{list-style:none;cursor:pointer;font-weight:600;font-size:.91rem;padding:.65rem 0}
+#globalNav summary::-webkit-details-marker{display:none}
+#globalNav summary:after{content:"⌄";margin-left:.4rem;color:var(--accent)}
+#globalNav details>div{position:absolute;top:100%;left:-1rem;display:grid;min-width:17rem;padding:.5rem;background:#130d19;border:1px solid var(--rule);box-shadow:0 16px 35px #09070fb0}
+#globalNav details a{padding:.7rem}
+#globalNav details a:hover{background:#341326}
+#globalNav .flagship{color:#ff869d;font-family:var(--serif);font-style:italic;font-size:1.06rem}
+#account{padding:0;width:44px;border-radius:50%;display:grid;place-items:center;background:none}
+#account span{width:18px;height:10px;border:1.6px solid;border-bottom:0;border-radius:12px 12px 0 0;position:relative;margin-top:11px}
+#account span:before{content:"";position:absolute;border:1.6px solid;width:8px;height:8px;left:2px;top:-13px;border-radius:50%}
+#sanctuary{background:var(--ink);color:var(--paper);border:1px solid var(--rule);padding:2rem;width:min(92%,28rem)}
+#sanctuary::backdrop{background:#050308cc}
+#localNav:not([hidden]){padding:.8rem 0;gap:1.4rem;justify-content:flex-start}
+#localNav small{margin-left:auto;font-size:.62rem}
+#localNav a:first-child{font:italic bold 1.15rem var(--serif)}
+#drawer,#localNav[hidden],body:is([data-area=home],[data-area=echo],[data-area=otaku],[data-area=community]) .hero{display:none}
+#front,#journal{color:var(--paper)}
+.street,#journal{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.4rem,5vw,5rem);min-height:clamp(370px,35vw,530px);background:linear-gradient(90deg,#090712e8 0%,#1009157d 38%,transparent 76%),var(--street,none) center/cover}
+.street{width:100vw;margin-left:calc(50% - 50vw);padding-left:max(5vw,calc(50vw - 612px));box-shadow:inset 0 -50px 70px #09061190}
+body[data-area=home]{overflow-x:clip}
+.street:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 45%,#e931633b,transparent 45%);mix-blend-mode:screen;z-index:-1}
+.street h1,#journalTitle{font:italic 900 clamp(3rem,5.4vw,5.6rem)/.94 var(--serif);letter-spacing:-.07em;margin:.25em 0;text-shadow:0 4px 30px #06020d}
+.street em{display:block;color:#ff516e}
+.street p{max-width:35ch;text-shadow:0 1px 5px black}
+.street a,.ticker a,.editor a,.alley a,.bandPhoto{text-decoration:none;font-weight:650;font-size:.92rem}
+.redLink{background:#a10f35;display:inline-block;padding:.84rem 1.25rem;margin:.45rem 1rem 0 0;border:1px solid #e9476a}
+.proof{position:absolute;right:1rem;bottom:.5rem;background:#0b0913bd;padding:.2rem .6rem;font-size:.7rem}
+.ticker{padding:1.1rem 0;display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.6rem;border-bottom:1px solid var(--rule);font-size:.94rem}
+.ticker small{color:#ff91a6}
+.ticker b{font:600 .95rem monospace}
+.ticker a{margin-left:auto}
+.featureSpread{display:grid;grid-template-columns:1.7fr 1fr;gap:4vw;margin:2rem 0;align-items:center}
+.bandPhoto{min-height:clamp(265px,26vw,430px);background:linear-gradient(transparent 37%,#0a0611ed 98%),var(--spotlight,none) center 34%/cover;display:flex;flex-direction:column;justify-content:end;padding:1.7rem}
+.bandPhoto strong,#front h2{font:italic bold clamp(2rem,3vw,3.3rem)/1.02 var(--serif);letter-spacing:-.05em;margin:.23em 0}
+.editor button{margin-left:.9rem;border:none;background:none;color:#eca5be}
+.editor p,#journal p{color:#e3d9e5;max-width:42ch}
+.streetTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.alley{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.alley a{min-height:175px;display:flex;justify-content:flex-end;flex-direction:column;gap:.25rem;padding:1rem;font:italic bold 1.48rem var(--serif);background:linear-gradient(transparent,#100815ed),var(--gate,none) center/cover}
+.news{padding:1.4rem 0;border-top:1px solid var(--rule)}
+#journal{margin:2rem 0;min-height:60vh;background-image:linear-gradient(90deg,#080513f5,#0c0915bc 45%,transparent),var(--entry,none)}
+@media(prefers-reduced-motion:no-preference){
+ .street:after{animation:breathe 7s ease-in-out alternate infinite}
+ .alley a,.bandPhoto{transition:filter .35s}
+ .alley a:hover,.bandPhoto:hover{filter:brightness(1.18)}
+}
+@media(max-width:1060px){
+ #mast .wrap{gap:.6rem}
+ #drawer{display:block;margin-left:auto;background:none;border:none}
+ #globalNav{display:none}
+ #globalNav.opened{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;position:absolute;inset:100% 0 auto;background:#100b16;width:100%;gap:0;padding:1rem 6vw 4rem;max-height:calc(100dvh - 70px);overflow:auto;overscroll-behavior:contain;box-shadow:0 35vh 0 35vh #060410a8}
+ #globalNav a,#globalNav summary{padding:.9rem 0;border-bottom:1px solid #39203b;font-size:1.02rem}
+ #globalNav details>div{position:static;min-width:0;box-shadow:none;border:none;background:#1b1121}
+ #globalNav details a{font-size:.93rem}
+ #globalNav summary:after{float:right}
+ body:has(#globalNav.opened){overflow:hidden}
+}
+@media(max-width:740px){
+ #mast .brand{font-size:clamp(1.06rem,5.7vw,1.5rem)}
+ #drawer{padding:.4rem}
+ #mast .wrap{gap:.3rem;padding:.42rem 0}
+ .street{min-height:415px;justify-content:end;background:linear-gradient(0deg,#090613fa,#0b07148a 46%,transparent 84%),var(--street,none) 65% center/cover;padding:1.3rem 5vw 2.1rem}
+ .street h1{font-size:2.8rem}
+ .street em{display:inline}
+ .street small,.streetTitle small{font-size:.62rem}
+ .street p{font-size:.91rem;margin:.65rem 0}
+ .street a{font-size:.82rem}
+ .redLink{padding:.75rem;margin-right:.55rem}
+ .proof{font-size:.59rem}
+ .ticker{font-size:.81rem;gap:.45rem;padding:.9rem 0}
+ .ticker span{width:100%}
+ .featureSpread{grid-template-columns:1fr;gap:1.55rem;margin:1.25rem 0}
+ .bandPhoto{min-height:225px;padding:1rem}
+ .streetTitle{display:block}
+ .alley{grid-template-columns:1fr 1fr;gap:.55rem}
+ .alley a{font-size:1.18rem;padding:.7rem}
+ #journal{background-image:linear-gradient(0deg,#090712f5,#0b0613a6),var(--entry,none)}
+ #localNav:not([hidden]){gap:.8rem}
+ #front{padding-bottom:3rem}
+}

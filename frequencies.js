@@ -27,7 +27,9 @@ for(const [key,[name,role,bio]] of Object.entries(people)){
  $("members").append(d);
 }
 const pages={
- home:["Otaku Overload","Public preview","Soundcheck / Music district"],
+ home:["Otaku Overload","","Phantom Underground"],
+ music:["Phantom Frequencies","Beyond the Sound.","Music district"],
+ otaku:["Otaku Discovery","","Otaku"],echo:["EchoHeart","","Original universe"],community:["Community","","Notices"],
  radio:["Neko FM","Anime, J-rock and J-pop from the Twilight dial.","01 / Phantom Frequencies · Radio studio"],
  stage:["Neon Cat Moon","Scheduled electronic instrumental · Join at the current bar or replay.","02 / Concert hall"],
  lounge:["Midnight Resonance","Four rooms for the small hours.","03 / Listening lounge"],
@@ -39,14 +41,15 @@ let page;
 function navigate(){
  const key=location.hash.slice(1);
  const room=Object.hasOwn(rooms,key),person=Object.hasOwn(people,key);
- page=room?"room":person?"profile":Object.hasOwn(pages,key)?key:"radio";
+ const venueLink=["calendar","history","upcoming"].includes(key);
+ page=venueLink?"stage":room?"room":person?"profile":Object.hasOwn(pages,key)?key:"home";
  const area=room?"lounge":person||page==="phantom"?"artists":page;
  document.body.dataset.area=area;
  document.body.dataset.art=person?key:page;
  document.body.dataset.scene=room?key:area;
- for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="radio"?"studioPanel":page==="stage"?"venuePanel":page==="lounge"?"salonPanel":page);
+ for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(["otaku","echo","community"].includes(page)?"journal":page==="home"?"front":page==="music"?"musicPanel":page==="radio"?"studioPanel":page==="stage"?"venuePanel":page==="lounge"?"salonPanel":page);
  for(const a of document.querySelectorAll("nav a")){
-  if(a.hash==="#"+area)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  if(a.hash==="#"+(person?"phantom":room?"lounge":key||"home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  }
  let data=pages[page];
  if(room){
@@ -67,8 +70,9 @@ function navigate(){
  document.title=data[0]+" | Phantom Frequencies";
  window.scrollTo(0,0);
  if(page!=="stage"&&floorPanel.classList.contains("theater")){if(document.fullscreenElement)document.exitFullscreen();theater(false)}
- if(location.hash)$(room?"roomName":page==="lounge"?"salonTitle":page==="stage"?"venueName":"headline").focus({preventScroll:true});
+ if(location.hash)$(page==="home"?"welcome":["otaku","echo","community"].includes(page)?"journalTitle":room?"roomName":page==="lounge"?"salonTitle":page==="stage"?"venueName":"headline").focus({preventScroll:true});
  tick();
+ globalRoute(key);
 }
 const directory=[
  {id:"moe",freq:"98.4 FM",name:"LISTEN.moe (24/7 Anime & Vocaloid)",genre:"Anime & Vocaloid Stream",site:"https://listen.moe/",art:"✦"},
@@ -449,7 +453,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.fullscree
 document.addEventListener("visibilitychange",tick);
 window.addEventListener("hashchange",navigate);
 setInterval(()=>{if(started!==null||page==="stage")tick();if(sleepUntil)timer();if(page==="room")partyClock();},400);
-initRooms();shelf();queueView();navigate();
+initRooms();shelf();queueView();
 
 
 
