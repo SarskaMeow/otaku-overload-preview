@@ -43,7 +43,7 @@ function navigate(){
  const area=room?"lounge":person||page==="phantom"?"artists":page;
  document.body.dataset.area=area;
  document.body.dataset.scene=room?key:area;
- for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="radio"?"studioPanel":page);
+ for(const section of document.querySelectorAll("main>section"))section.hidden=section.id!==(page==="radio"?"studioPanel":page==="stage"?"venuePanel":page);
  for(const a of document.querySelectorAll("nav a")){
   if(a.hash==="#"+area)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  }
@@ -62,7 +62,8 @@ function navigate(){
  [$("headline").textContent,$("intro").textContent,$("eyebrow").textContent]=data;
  document.title=data[0]+" | Phantom Frequencies";
  window.scrollTo(0,0);
- if(location.hash)$("headline").focus({preventScroll:true});
+ if(page!=="stage"&&floorPanel.classList.contains("theater")){if(document.fullscreenElement)document.exitFullscreen();theater(false)}
+ if(location.hash)$(page==="stage"?"venueName":"headline").focus({preventScroll:true});
  tick();
 }
 const directory=[
@@ -182,7 +183,7 @@ function clearDesk(){
  const old=ctx;
  ctx=gain=null;
  if(old)old.close();
- started=null;index=-1;
+ replaying=false;started=null;index=-1;
  audio.pause();audio.removeAttribute("src");audio.load();
  if(source)URL.revokeObjectURL(source);
  source=null;
@@ -224,7 +225,7 @@ async function playFile(){
  const key=source;
  if(started!==null)audio.currentTime=Math.max(0,(Date.now()-started)/1000);
  try{await audio.play();if(key===source){sync();update(!audio.paused)}}
- catch{if(key===source)failed()}
+ catch{if(key===source){if(replaying||started!==null)venueFailure();else failed()}}
 }
 toggle.onclick=async()=>{
  if(ctx){
@@ -241,7 +242,7 @@ audio.onpause=()=>{if(source&&audio.paused)update(false)};
 audio.ontimeupdate=()=>{if(audio.duration)$("seek").value=100*audio.currentTime/audio.duration};
 $("seek").oninput=()=>{if(audio.duration&&started===null)audio.currentTime=audio.duration*$("seek").value/100};
 
-const demo={name:"Last Train in Violet"};
+const demo={name:moonShow.title};
 const collection=[demo],lists=[["All records",collection]];
 let selected=0;
 function queueView(){
@@ -320,35 +321,108 @@ audio.onended=()=>{
  else {clearDesk();queueView()}
 };
 stop.onclick=()=>{clearDesk();queueView()};
+let replaying=false,calendarKey;
+const localTime=new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+const hallTime=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",timeZone:moonShow.zone});
+const stamp=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+$("piece").textContent=moonShow.title;
+$("zone").textContent="Your time · "+localTime.resolvedOptions().timeZone;
+$("timeline").max=moonShow.duration;
+for(const [s,label] of moonShow.cues)$("sections").append(el("li",stamp(s)+"　"+label));
+function calendar(slot){
+ const key=slot.next+":"+slot.live;
+ if(calendarKey===key)return;
+ calendarKey=key;
+ $("shows").replaceChildren();
+ $("archive").replaceChildren();
+ for(let i=0;i<3;i++){
+  const t=slot.next+i*moonShow.period*1000,row=el("div");
+  row.className="dateRow";
+  row.append(el("b",localTime.format(t)),el("span",hallTime.format(t)+" · "+moonShow.zone));
+  $("shows").append(row);
+ }
+ for(const t of slot.history){
+  const row=el("div");
+  row.className="dateRow";
+  row.append(el("span",localTime.format(t)),button("Replay",()=>{startShow(false);$("enterFloor").click()}));
+  $("archive").append(row);
+ }
+}
 function sync(){
  if(started===null)return;
  const offset=(Date.now()-started)/1000;
- if(offset>=64||offset<0){clearDesk();return}
+ if(offset>=moonShow.duration||offset<0){clearDesk();queueView();return}
  if(!audio.paused&&audio.readyState&&Math.abs(audio.currentTime-offset)>.14)audio.currentTime=offset;
 }
-const format=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit"});
 function tick(){
  sync();
  if(page!=="stage"||document.hidden)return;
- const now=Date.now(),bar=now-now%120000,live=now-bar<64000;
- const left=Math.ceil((bar+(live?64000:120000)-now)/1000);
- $("clock").textContent=(live?"Ends in ":"Starts in ")+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
- $("join").disabled=!live;
- $("shows").textContent=[1,2,3].map(n=>format.format(bar+120000*n)).join(" · ");
- document.body.classList.toggle("show",live);
+ const now=Date.now(),slot=occurrence(moonShow,now);
+ const left=Math.ceil(((slot.live?slot.start+moonShow.duration*1000:slot.next)-now)/1000);
+ if($("phase").textContent!==slot.phase)$("phase").textContent=slot.phase;
+ $("clock").textContent=(slot.live?"Ends in ":"Starts in ")+stamp(left);
+ $("join").disabled=!slot.live||started!==null&&!audio.paused;
+ $("pauseShow").disabled=started===null&&!replaying;
+ $("pauseShow").textContent=!$("pauseShow").disabled&&audio.paused?"Resume":"Pause";
+ $("venueVol").value=vol.value;
+ calendar(slot);
+ const t=replaying?audio.currentTime:slot.live?slot.position:0;
+ const active=replaying||slot.live;
+ const cue=active?moonShow.cues.filter(([s])=>s<=t).at(-1):null;
+ $("viewMode").textContent=replaying?"Replay":started!==null?"In sync":"Stage view";
+ $("cue").textContent=cue?cue[1]+" · "+stamp(t):"Between sets";
+ $("timeline").value=t;
+ document.querySelector(".rig").dataset.look=cue?cue[2]:slot.phase==="Pre-show countdown"?"violet":"idle";
+ Array.from($("sections").children).forEach((node,i)=>{
+  if(moonShow.cues[i]===cue)node.setAttribute("aria-current","true");
+  else node.removeAttribute("aria-current");
+ });
 }
-$("join").onclick=()=>{
- const now=Date.now();
- if(now%120000>=64000)return;
- clearDesk();started=now-now%120000;source=URL.createObjectURL(soundcheck());audio.src=source;
- $("mode").textContent="Scheduled";$("title").textContent=demo.name;
- queueView();playFile();
-};
-$("replay").onclick=()=>{queue=[demo];choose(0)};
+function startShow(scheduled){
+ const slot=occurrence(moonShow,Date.now());
+ if(scheduled&&!slot.live)return;
+ $("venueError").textContent="";
+ try{
+  const media=moonShow.render();
+  clearDesk();replaying=!scheduled;
+  if(scheduled)started=slot.start;
+  source=URL.createObjectURL(media);audio.src=source;
+  $("mode").textContent=scheduled?"Scheduled":"Replay";
+  $("title").textContent=moonShow.title;
+  queueView();playFile();tick();
+ }catch{venueFailure()}
+}
+function venueFailure(){
+ clearDesk();queueView();
+ $("venueError").textContent="Audio unavailable. Check playback permissions and try Replay.";
+}
+audio.addEventListener("error",()=>{if(audio.error&&(started!==null||replaying))venueFailure()});
+$("join").onclick=()=>startShow(true);
+$("replay").onclick=()=>startShow(false);
+$("pauseShow").onclick=()=>{if(replaying||started!==null)toggle.click()};
+$("venueVol").oninput=()=>{vol.value=$("venueVol").value;level()};
 $("lights").onclick=()=>$("lights").setAttribute("aria-pressed",String(!document.body.classList.toggle("dark")));
+const floorPanel=$("floor");
+$("still").onclick=()=>$("still").setAttribute("aria-pressed",String(floorPanel.classList.toggle("quiet")));
+$("enterFloor").onclick=()=>{
+ floorPanel.scrollIntoView();
+ ($("join").disabled?$("replay"):$("join")).focus({preventScroll:true});
+};
+function theater(on){
+ floorPanel.classList.toggle("theater",on);
+ for(const node of document.querySelectorAll("header,footer,.marquee,.billboard"))node.inert=on;
+ $("expand").textContent=on?"Exit fullscreen":"Fullscreen";
+}
+$("expand").onclick=async()=>{
+ if(document.fullscreenElement)return document.exitFullscreen();
+ if(floorPanel.classList.contains("theater"))return theater(false);
+ try{await floorPanel.requestFullscreen()}catch{theater(true)}
+};
+document.addEventListener("fullscreenchange",()=>theater(!!document.fullscreenElement));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.fullscreenElement)theater(false)});
 document.addEventListener("visibilitychange",tick);
 window.addEventListener("hashchange",navigate);
-setInterval(()=>{if(started!==null||page==="stage")tick();if(sleepUntil)timer();if(page==="stage"&&!document.hidden)stageCue()},400);
+setInterval(()=>{if(started!==null||page==="stage")tick();if(sleepUntil)timer();},400);
 shelf();queueView();navigate();
 
 
@@ -373,11 +447,6 @@ $("sleep").onchange=()=>{
  sleepUntil=+$("sleep").value?Date.now()+Number($("sleep").value)*60000:0;
  timer();
 };
-function stageCue(){
- const t=(Date.now()%120000)/1000;
- $("cue").textContent=t>=64?"Doors open":t<8?"Opening chords":t<32?"Rhythm section":t<48?"Upper register":t<56?"Return":"Final chords";
- $("timeline").value=t>=64?0:t;
-}
 function timeLabel(){
  const stamp=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
  $("elapsed").textContent=audio.duration&&Number.isFinite(audio.duration)?stamp(audio.currentTime)+" / "+stamp(audio.duration):"";
@@ -398,4 +467,3 @@ $("clearQueue").onclick=()=>{
  if(index>=0)clearDesk();
  queue=[];queueView();$("notice").textContent="Queue cleared. Your playlists are unchanged.";
 };
-stageCue();

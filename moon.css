@@ -1,0 +1,64 @@
+[data-area=stage] .hero{display:none}
+#venuePanel{padding-bottom:4rem}
+.marquee,.phase,.rail,.dateRow{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.marquee{padding:1.6rem 0 1rem}
+#venueName{font-size:clamp(2.7rem,5vw,4.7rem);text-shadow:3px 3px #7c113a}
+#floor{background:#100c16;border:1px solid #62314e;scroll-margin:1rem}
+.proscenium{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1200/460;background:#0b0610}
+.rig,.rig:after{position:absolute;inset:0;z-index:-1;background:url(moon.svg) center/cover no-repeat}
+.rig:after{content:"";background:radial-gradient(ellipse at 30% 73%,var(--gel,#fd2353),transparent 45%),radial-gradient(ellipse at 85% 80%,#7926f8,transparent 50%);mix-blend-mode:screen;opacity:.26;animation:sweep 8s ease-in-out infinite alternate}
+[data-look=ice]{--gel:#377bff;filter:hue-rotate(-27deg)}
+[data-look=violet]{--gel:#a346ff;filter:hue-rotate(-14deg)}
+[data-look=fire]{--gel:#ff3817;filter:brightness(1.24)}
+[data-look=idle]{filter:brightness(.64)}
+.rig{transition:filter 1.6s}
+@keyframes sweep{to{transform:translateX(20%);opacity:.48}}
+.dark .rig:after{display:none}
+.dark .rig{filter:none}
+.quiet .rig:after{animation:none}
+.quiet .rig{transition:none}
+@media(prefers-reduced-motion:reduce){.rig:after{animation:none}.rig{transition:none}#venuePanel{animation:none}}
+.phase,.caption{position:absolute;left:2%;background:#090510eb;padding:.54rem .95rem;border-left:3px solid var(--accent)}
+.phase{top:5%;font-size:.86rem;max-width:96%}
+#clock{font:600 .94rem monospace;color:#ffacbe}
+.caption{bottom:4%;display:grid}
+#timeline{width:100%;display:block;height:5px;accent-color:#ff375b;border:0}
+.rail{padding:1rem;justify-content:center}
+.rail label{display:flex;align-items:center;gap:.6rem;font-size:.9rem}
+#venueVol{width:98px;height:40px;accent-color:#f04a71}
+#venueError:not(:empty){padding:.8rem;text-align:center}
+#floor:fullscreen,#floor.theater{position:fixed;inset:0;z-index:9999;width:100%;height:100dvh;overflow:auto;background:#07050a;display:flex;flex-direction:column}
+#floor:is(:fullscreen,.theater) .proscenium{flex:1 0 180px;aspect-ratio:auto}
+#floor:is(:fullscreen,.theater) .rig{background-size:contain}
+.billboard{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:2rem;margin:2rem 0}
+.billboard h2{font-size:clamp(2rem,2.9vw,3rem);margin:.35em 0}
+.ticket{border-top:3px solid #dc2949;padding-top:.7rem}
+#sections{padding:0;list-style:none;font:1rem/1.85 monospace}
+#sections [aria-current]{color:#ff94ae;font-weight:bold}
+.dateRow,#venuePanel summary{border-top:1px solid #593043;padding:.82rem 0}
+.dateRow{font-size:.9rem}
+#venuePanel summary{cursor:pointer;color:#ffadbe}
+.poster{padding:1.3rem;background:linear-gradient(#4b0724eb,#0c0712ee 55%,transparent),url(moon.svg) center bottom/auto 50% no-repeat,#100715;min-height:370px;border:4px double #b75877;align-self:start}
+.poster a{background:#120816}
+@media(max-width:940px){.billboard{grid-template-columns:1fr 1fr}.poster{grid-column:1/-1}.rail{gap:.4rem}}
+@media(max-width:700px){
+.billboard{grid-template-columns:1fr}.marquee{padding:.85rem 0}.marquee small{font-size:.65rem}
+.proscenium{aspect-ratio:auto;padding:3.6rem 0 2.45rem}
+.rig{position:relative;aspect-ratio:2/1}
+.phase,.caption{inset:0 0 auto;max-width:none;padding:.45rem .6rem;gap:.2rem}
+.caption{inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.caption small{font-size:.62rem}
+.rail{padding:.6rem}.rail button{font-size:.79rem;padding:.6rem}
+#floor:is(:fullscreen,.theater) .rig{position:absolute;aspect-ratio:auto;inset:3.9rem 0 2.5rem}
+}
+
+#timeline::-webkit-progress-value{background:#ff4069}
+#timeline::-webkit-progress-bar{background:#352036}
+.marquee{background:linear-gradient(95deg,#100914 25%,#170d1ed9 70%,#0a0714aa),url(hall.svg) center 45%/cover;padding-inline:2%}
+@media(max-width:700px){
+ .marquee{padding:.5rem 0}
+ #venueName{font-size:2.15rem}
+ #enterFloor{padding:.4rem .65rem}
+ .phase{font-size:.78rem}
+ #clock{font-size:.8rem}
+}

@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src blob:; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Phantom Frequencies | Otaku Overload</title>
-<link rel="stylesheet" href="frequencies.css"><link rel="stylesheet" href="studio.css"><script defer src="score.js"></script><script defer src="frequencies.js"></script></head>
+<link rel="stylesheet" href="frequencies.css"><link rel="stylesheet" href="studio.css"><script defer src="score.js"></script><link rel="stylesheet" href="moon.css"><script defer src="events.js"></script><script defer src="frequencies.js"></script></head>
 <body>
 <header><div class="wrap"><a class="brand" href="#home"><b>✦</b> Otaku Overload</a><nav aria-label="Music district">
 <a href="#radio">Neko FM</a><a href="#stage">Neon Cat Moon</a><a href="#lounge">Lounge</a><a href="#artists">Artists</a><a href="#records">Records</a></nav><small>Preview</small></div></header>
@@ -24,10 +24,35 @@
 <p id="privacyNote">Only station IDs are saved in this browser. Recently played uses your confirmations.</p>
 <button id="forget">Clear favorites &amp; history</button>
 </section>
-<section id="stage" hidden>
-<div class="split"><article><small>Instrumental soundcheck · 64 seconds</small><h2>Last Train in Violet</h2><p>Original preview score, played on a shared clock every two minutes. No band recording or performer is featured.</p>
-<div class="row"><button class="primary" id="join">Join soundcheck</button><button id="replay">Replay from start</button><button id="lights" aria-pressed="true">Stage lighting</button></div></article>
-<article><small>Local time · Device clock</small><h2 id="clock"></h2><div id="shows"></div><p id="cue"></p><progress id="timeline" aria-label="Scheduled performance progress" max="64"></progress></article></div></section>
+<section id="venuePanel" hidden>
+<div class="marquee">
+<div><small>Phantom Frequencies　 /　 Live house 02 · Demo</small><h1 tabindex="-1" id="venueName">Neon Cat Moon</h1></div>
+<button id="enterFloor">Enter the floor ↓</button>
+</div>
+<div id="floor">
+<div class="proscenium">
+<div class="rig" role="img" aria-label="Crescent and cat marquee above the drum kit, guitars and keys on the empty stage"></div>
+<div class="phase"><b id="phase" role="status"></b><span id="clock"></span></div>
+<div class="caption"><small id="viewMode"></small><strong id="cue"></strong></div>
+</div>
+<progress id="timeline" aria-label="Performance progress" max="64"></progress>
+<div class="rail">
+<button class="primary" id="join">Join in sync</button><button id="replay">Replay from start</button>
+<button id="pauseShow">Pause</button>
+<label>Volume <input type="range" min="0" max="100" id="venueVol"></label>
+<button id="lights" aria-pressed="true">Stage lighting</button>
+<button id="still" aria-pressed="false">Reduce motion</button>
+<button id="expand">Fullscreen</button>
+</div><div id="venueError" role="alert"></div>
+</div>
+<div class="billboard">
+<div class="ticket"><small>Set 01　 /　 Instrumental demo</small><h2 id="piece"></h2>
+<p>Scheduled demo every two minutes. Same prerecorded arrangement each time. No live broadcast.</p>
+<ol id="sections"></ol></div>
+<div><small id="zone"></small><h2>Coming up</h2><div id="shows"></div>
+<details><summary>Previous performances</summary><p>Each slot replays the same 64-second score.</p><div id="archive"></div></details></div>
+<div class="poster"><small>Artist spotlight</small><h2>Girls of Phantom</h2><p>No concert announced. The demo is independent of the band.</p><a href="#phantom">Visit artist archive →</a></div>
+</div></section>
 <section id="lounge" hidden><h2>Midnight Resonance Lounge</h2><p>Choose a continuous ambient chord. Pause, switch rooms or carry the sound with you.</p>
 <div class="doors"><a href="#velvet">Velvet dusk · Warm strings</a><a href="#rain">Violet rain · Soft static</a><a href="#platform">Moonlit platform · Glass bells</a></div></section>
 <section id="room" hidden><a href="#lounge">← Lounge</a><h2 id="roomName"></h2><label>Desk sleep timer <select id="sleep"><option value="0">Off</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label> <span id="timer"></span><p></p><button id="ambient" class="primary">Listen in this room</button></section>
